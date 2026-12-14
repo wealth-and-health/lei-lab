@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<script>(function(){var q=new URLSearchParams(location.search).get("skin");var k=q||localStorage.getItem("skin")||"gold";if(q)localStorage.setItem("skin",q);if(k==="mint")document.documentElement.dataset.skin="mint";})();</script>
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEI Zhongfang Lab · University of Tsukuba</title>
+<meta name="description" content="Prof. LEI Zhongfang, University of Tsukuba — aerobic and algal-bacterial granular sludge, hydrothermal treatment, microalgae, and resource recovery from wastewater.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;600&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=25">
+<script src="data/scholar.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="loader" id="loader"><span class="lnum gold-text" id="lnum">0</span><div class="lbar"><i id="lbar"></i></div><span class="lcap">LEI LAB · TSUKUBA</span></div>
+<div class="cursor" id="cursor"></div><div class="cursor-dot" id="cursorDot"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><span class="dot"></span>LEI Lab</a>
+  <nav>
+    <a href="#impact" data-zh="影响力">Impact</a>
+    <a href="#research" data-zh="研究">Research</a>
+    <a href="#lab" data-zh="实验室">Lab</a>
+    <a href="#publications" data-zh="论文">Publications</a>
+    <a href="#projects" data-zh="项目">Projects</a>
+    <a href="#about" data-zh="简介">About</a>
+  </nav>
+  <button class="lang" id="langBtn" aria-label="Switch language">中文</button>
+  <button class="skin" id="skinBtn" aria-label="Switch colour theme"><i></i><span>Mint</span></button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <figure class="hero-portrait" id="heroPortrait">
+    <div class="hp-halo" aria-hidden="true"></div>
+    <div class="hp-card">
+      <div class="hp-paper"></div>
+      <img class="hp-gold" src="img/portrait/nobel-gold.png" alt="" draggable="false">
+      <img class="hp-ink" src="img/portrait/nobel-ink.png" alt="Portrait of Prof. LEI Zhongfang" draggable="false">
+      <span class="hp-sheen" aria-hidden="true"></span>
+      <span class="hp-frame" aria-hidden="true"></span>
+    </div>
+    <figcaption class="mono"><span>LEI ZHONGFANG</span><i></i><span data-zh="筑波大学 教授">Professor · University of Tsukuba</span></figcaption>
+  </figure>
+  <div class="hero-inner">
+    <p class="eyebrow reveal" data-zh="筑波大学 · 生命环境系 · 教授">University of Tsukuba · Institute of Life and Environmental Sciences · Professor</p>
+    <h1 class="hero-title">
+      <span class="line"><span class="name gold-text" data-zh="雷中方">LEI Zhongfang</span></span>
+      <span class="line"><span class="sub split" data-zh="让污水回归资源">Wastewater, reimagined as a resource</span></span>
+    </h1>
+    <p class="lede reveal" data-zh="雷中方教授课题组重新思考污水处理厂的角色：利用自组装的微生物颗粒——<b>好氧颗粒污泥（AGS）</b>与<b>藻菌共生颗粒污泥（ABGS）</b>——以更低能耗、更少温室气体排放净化污水；再通过<b>水热处理</b>、厌氧消化与<b>微藻</b>技术，把剩余污泥与氮磷营养转化为能源、碳材料和肥料，迈向碳中和、资源与能源自给的污水厂。">
+      Prof. LEI&#8217;s group rethinks what a treatment plant can be. Self-assembled microbial granules — <b>aerobic granular sludge (AGS)</b>
+      and <b>algal-bacterial granular sludge (ABGS)</b> — clean wastewater with less energy and fewer greenhouse-gas emissions, while
+      <b>hydrothermal processing</b>, anaerobic digestion and <b>microalgae</b> turn the leftover sludge and nutrients back into energy,
+      carbon materials and fertiliser: towards carbon-neutral, self-sufficient treatment plants.
+    </p>
+    <ul class="pillars reveal">
+      <li><b>AGS</b><span data-zh="好氧颗粒污泥">Aerobic granular sludge</span></li>
+      <li><b>ABGS</b><span data-zh="藻菌共生颗粒污泥">Algal-bacterial granules</span></li>
+      <li><b>HTT</b><span data-zh="水热处理 · 水热炭">Hydrothermal · hydrochar</span></li>
+      <li><b>ALGAE</b><span data-zh="微藻与营养回收">Microalgae &amp; nutrients</span></li>
+    </ul>
+
+    <div class="cite-hero reveal">
+      <div class="cite-main">
+        <span class="cite-label"><span class="live"></span><span data-zh="Google Scholar 总引用">Google Scholar citations</span></span>
+        <span class="cite-num gold-text" id="heroCites">0</span>
+      </div>
+      <div class="cite-side">
+        <div><span class="big" id="heroH">0</span><span class="k" data-zh="h 指数">h-index</span></div>
+        <div><span class="big" id="heroI10">0</span><span class="k" data-zh="i10 指数">i10-index</span></div>
+        <div><span class="big" id="heroPubs">0</span><span class="k" data-zh="论文">papers</span></div>
+      </div>
+      <p class="updated mono" id="heroUpdated"></p>
+    </div>
+  </div>
+  <a href="#impact" class="scroll-hint" aria-label="Scroll">SCROLL<span></span></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<!-- ============ IMPACT ============ -->
+<section class="section" id="impact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num mono">01</span>
+      <h2 data-zh="学术影响力">Scholarly impact</h2>
+      <p data-zh="数据每日自动从 Google Scholar 同步。">Synced automatically from Google Scholar every day.</p>
+    </div>
+
+    <div class="bento">
+      <div class="tile t-total reveal"><span class="ring"></span>
+        <span class="k" data-zh="总被引次数">Total citations</span>
+        <span class="huge gold-text" id="bTotal">0</span>
+        <span class="delta mono" id="bDelta"></span>
+      </div>
+      <div class="tile t-chart reveal">
+        <div class="tile-head"><span class="k" data-zh="逐年引用">Citations per year</span><span class="mono small" id="chartRange"></span></div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="tile t-small reveal"><span class="k" data-zh="近五年引用">Since 5 yrs</span><span class="mid" id="b5y">0</span></div>
+      <div class="tile t-small reveal"><span class="k" data-zh="h 指数">h-index</span><span class="mid" id="bH">0</span></div>
+      <div class="tile t-small reveal"><span class="k" data-zh="i10 指数">i10-index</span><span class="mid" id="bI10">0</span></div>
+      <div class="tile t-top reveal">
+        <span class="k" data-zh="被引最多的论文">Most-cited paper</span>
+        <a id="topPaper" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="tile t-growth reveal">
+        <div class="tile-head"><span class="k" data-zh="引用增长轨迹（每日记录）">Citation growth (daily log)</span></div>
+        <svg id="growth" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+        <p class="small muted" id="growthNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH (scroll story) ============ -->
+<section class="section alt" id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num mono">02</span>
+      <h2 data-zh="一粒颗粒里的生态系统">An ecosystem inside one granule</h2>
+      <p data-zh="向下滚动，看藻菌共生颗粒污泥如何工作。">Scroll to see how an algal-bacterial granule works.</p>
+    </div>
+
+    <div class="story">
+      <div class="story-visual">
+        <div class="story-progress" id="storyProg"><i></i><i></i><i></i><i></i></div>
+        <svg id="granuleSvg" viewBox="-160 -160 320 320">
+          <defs>
+            <radialGradient id="gCore" cx="40%" cy="40%"><stop offset="0" stop-color="#b57a43"/><stop offset="1" stop-color="#6b3f1f"/></radialGradient>
+            <radialGradient id="gMid" cx="40%" cy="40%"><stop offset="0" stop-color="#d9a35b"/><stop offset="1" stop-color="#9c6a33"/></radialGradient>
+            <radialGradient id="gOut" cx="35%" cy="35%"><stop offset="0" stop-color="#b8f07a"/><stop offset="1" stop-color="#3f9b4c"/></radialGradient>
+          </defs>
+          <circle class="orbit" r="140"/><circle class="orbit" r="152"/>
+          <g class="rays" id="rays"></g>
+          <circle class="layer l-out" r="120" fill="url(#gOut)"/>
+          <circle class="layer l-mid" r="84" fill="url(#gMid)"/>
+          <circle class="layer l-core" r="46" fill="url(#gCore)"/>
+          <g id="cells"></g>
+          <g id="flows"></g>
+        </svg>
+        <div class="story-legend mono" id="storyLegend">O₂ · CO₂ · NH₄⁺ · PO₄³⁻</div>
+      </div>
+      <div class="story-steps">
+        <article class="step" data-step="0">
+          <span class="mono tag">STEP 1 · LIGHT</span>
+          <h3 data-zh="外层：微藻进行光合作用">Outer shell: microalgae photosynthesise</h3>
+          <p data-zh="颗粒外层富集微藻与蓝藻。它们吸收光与 CO₂，原位释放氧气——这意味着反应器可以减少甚至不需要机械曝气，而曝气通常占污水厂电耗的一半以上。">Microalgae and cyanobacteria colonise the outer layer. They take up light and CO₂ and release oxygen in situ — so the reactor needs far less (or no) mechanical aeration, normally more than half of a plant's electricity bill.</p>
+        </article>
+        <article class="step" data-step="1">
+          <span class="mono tag">STEP 2 · OXYGEN</span>
+          <h3 data-zh="中层：细菌利用氧气净化污水">Middle layer: bacteria use the oxygen</h3>
+          <p data-zh="光合氧气向内扩散，好氧细菌降解有机物、把氨氮硝化。我们用微电极描绘颗粒内部的溶解氧剖面，研究氧气如何在层间分布。">Photosynthetic O₂ diffuses inward, where aerobic bacteria degrade organics and nitrify ammonium. We map intragranular dissolved-oxygen profiles with microelectrodes to understand how oxygen is shared between layers.</p>
+        </article>
+        <article class="step" data-step="2">
+          <span class="mono tag">STEP 3 · CARBON LOOP</span>
+          <h3 data-zh="内核：缺氧区与碳循环">Inner core: anoxic zone &amp; carbon loop</h3>
+          <p data-zh="颗粒内核缺氧，可进行反硝化与除磷；细菌呼吸产生的 CO₂ 又回到外层被藻类固定——光合固碳可以抵消 N₂O 与 CH₄ 排放，实现“负碳”工艺。">The core stays anoxic, enabling denitrification and phosphorus uptake. CO₂ respired by bacteria returns to the algae — photosynthetic carbon fixation can offset N₂O and CH₄ emissions for a carbon-negative process.</p>
+        </article>
+        <article class="step" data-step="3">
+          <span class="mono tag">STEP 4 · RECOVERY</span>
+          <h3 data-zh="资源回收：从“处理”到“工厂”">Recovery: from treatment plant to factory</h3>
+          <p data-zh="剩余颗粒与污泥并不是废物：厌氧消化产沼气，水热处理把污泥转化为水热炭并固定重金属，回收的氮磷与微藻生物质再用作作物肥料。目标是碳中和、资源与能源自给的污水厂。">Surplus granules and sludge are not waste: anaerobic digestion turns them into biogas, hydrothermal treatment converts sludge into hydrochar while locking up heavy metals, and recovered nitrogen, phosphorus and microalgal biomass go back to crops as fertiliser — towards carbon-neutral, resource- and energy-self-sufficient treatment plants.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="themes">
+      <div class="theme reveal" data-topic="ags"><span class="ico">— I · AGS</span><h4 data-zh="好氧颗粒污泥">Aerobic granular sludge</h4><p data-zh="颗粒化机理、连续流反应器、高盐废水、颗粒稳定性与除磷">Granulation, continuous-flow reactors, saline wastewater, granule stability and phosphorus removal</p><span class="stat mono"></span></div>
+      <div class="theme reveal" data-topic="abgs"><span class="ico">— II · ABGS</span><h4 data-zh="藻菌共生颗粒污泥">Algal-bacterial granular sludge</h4><p data-zh="光合供氧、颗粒内氧分布、低碳运行、抗生素与抗性基因削减">Photosynthetic oxygen supply, intragranular O₂ profiles, low-carbon operation, antibiotic &amp; ARG removal</p><span class="stat mono"></span></div>
+      <div class="theme reveal" data-topic="htt"><span class="ico">— III · HTT</span><h4 data-zh="水热处理与水热炭">Hydrothermal treatment &amp; hydrochar</h4><p data-zh="亚临界水处理污泥、重金属固定、水热炭制备、与厌氧消化耦合">Subcritical-water sludge treatment, heavy-metal immobilisation, hydrochar, coupling with digestion</p><span class="stat mono"></span></div>
+      <div class="theme reveal" data-topic="algae"><span class="ico">— IV · ALGAE</span><h4 data-zh="微藻与资源回收">Microalgae &amp; nutrient recovery</h4><p data-zh="藻类颗粒化与采收、沼液培养微藻、氮磷回收与植物利用">Algae granulation and harvesting, digestate-fed cultivation, N/P recovery for crops</p><span class="stat mono"></span></div>
+      <div class="theme reveal" data-topic="ad"><span class="ico">— V · AD</span><h4 data-zh="厌氧消化与生物能源">Anaerobic digestion &amp; bioenergy</h4><p data-zh="秸秆、餐厨与畜禽粪便产甲烷，纳米气泡水强化，两段式产氢产甲烷">Methane from straw, food waste and manure, nanobubble water, two-stage H₂/CH₄ production</p><span class="stat mono"></span></div>
+      <div class="theme reveal" data-topic="env"><span class="ico">— VI · N · P · GHG</span><h4 data-zh="营养盐、温室气体与新污染物">Nutrients, GHGs &amp; pollutants</h4><p data-zh="脱氮除磷与回收、N₂O 减排、重金属、微塑料与抗性基因">N/P removal and recovery, N₂O mitigation, heavy metals, microplastics and ARGs</p><span class="stat mono"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB 3D ============ -->
+<section class="section lab-sec" id="lab">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num mono">03</span>
+      <h2 data-zh="走进实验室">Step into the lab</h2>
+      <p data-zh="A104 与 A105 两间相邻的实验室，16 处设备与平台。拖动旋转、滚轮缩放，点击编号或左侧清单查看介绍——★ 是我们的母反应器。">Two adjoining labs, A104 &amp; A105, with 16 instruments and facilities. Drag to rotate, scroll to zoom, and tap a number or the list to explore — ★ marks our mother reactors.</p>
+    </div>
+  </div>
+  <div class="lab-wrap">
+  <aside class="lab-inv" id="labInv" aria-label="Research equipment"></aside>
+  <div class="lab-stage" id="labStage">
+    <div id="lab3d"></div>
+    <div class="lab-labels" id="labLabels"></div>
+    <div class="lab-hint" data-zh="← 左右滑动旋转 · 点击编号 →">← SWIPE TO ROTATE · TAP A NUMBER →</div>
+    <div class="lab-ui">
+      <button id="labReset" class="chip" data-zh="⟲ 全景">⟲ Overview</button>
+    </div>
+    <aside class="lab-panel" id="labPanel" aria-live="polite">
+      <button class="close" id="labClose" aria-label="Close">×</button>
+      <span class="mono tag" id="lpTag"></span>
+      <h3 id="lpTitle"></h3>
+      <p id="lpDesc"></p>
+      <ul id="lpList"></ul>
+      <div class="photo-slot" id="lpPhoto"></div>
+    </aside>
+    <div class="lab-loading" id="labLoading">Loading 3D lab…</div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num mono">04</span>
+      <h2 data-zh="论文">Publications</h2>
+      <p id="pubCount"></p>
+    </div>
+    <div class="pub-tools">
+      <input id="pubSearch" type="search" placeholder="Search title, author, journal…" data-zh-ph="搜索标题、作者、期刊…">
+      <div class="seg" id="pubFilter">
+        <button class="on" data-f="all" data-zh="全部">All</button>
+        <button data-f="ags">AGS</button>
+        <button data-f="abgs">ABGS</button>
+        <button data-f="htt" data-zh="水热">Hydrothermal</button>
+        <button data-f="algae" data-zh="微藻">Microalgae</button>
+        <button data-f="ad" data-zh="厌氧消化">Anaerobic digestion</button>
+      </div>
+      <div class="seg" id="pubSort">
+        <button class="on" data-s="year" data-zh="最新">Newest</button>
+        <button data-s="cites" data-zh="引用最多">Most cited</button>
+      </div>
+    </div>
+    <ol class="pubs" id="pubList"></ol>
+    <button class="more" id="pubMore" data-zh="加载更多">Load more</button>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section alt" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num mono">05</span>
+      <h2 data-zh="主持与参与的科研项目">Research projects</h2>
+    </div>
+    <div class="timeline"><span class="prog" id="tlProg"></span><div id="timeline"></div></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="sec-head reveal">
+      <span class="num mono">06</span>
+      <h2 data-zh="关于雷中方教授">About Prof. LEI</h2>
+    </div>
+    <div class="about-grid">
+      <figure class="portrait reveal"><img src="img/portrait/nobel.png" alt="Prof. LEI Zhongfang" loading="lazy"><figcaption class="mono">LEI ZHONGFANG · 雷中方</figcaption></figure>
+      <div class="career reveal">
+        <h4 data-zh="履历">Career</h4>
+        <ul>
+          <li><span class="mono">2025 –</span><span data-zh="筑波大学 生命环境系 教授">Professor, University of Tsukuba</span></li>
+          <li><span class="mono">2012 – 2025</span><span data-zh="筑波大学 生命环境系 副教授">Associate Professor, University of Tsukuba</span></li>
+          <li><span class="mono">1999 – 2012</span><span data-zh="复旦大学 环境科学与工程系 讲师/副教授">Lecturer / Associate Professor, Fudan University</span></li>
+          <li><span class="mono">1997 – 1998</span><span data-zh="上海石化—复旦大学 博士后">Postdoctoral Researcher, Shanghai Petrochemical–Fudan University</span></li>
+          <li><span class="mono">1996</span><span data-zh="同济大学 工学博士（环境科学与工程）">Dr. Eng., Tongji University</span></li>
+        </ul>
+      </div>
+      <div class="career reveal">
+        <h4 data-zh="荣誉与学会">Honours &amp; societies</h4>
+        <ul>
+          <li><span class="mono">2023</span><span data-zh="筑波大学 2022 年度最佳教员">2022 Best Faculty Member, University of Tsukuba</span></li>
+          <li><span class="mono">2011</span><span data-zh="日本水处理生物学会 第14届最佳论文奖">14th Best Paper Award, Japanese Society of Water Treatment Biology</span></li>
+          <li><span class="mono">2004 / 2009</span><span data-zh="复旦大学“我心目中的好老师”">"Best Teacher in the Hearts of Students", Fudan</span></li>
+          <li><span class="mono">15+</span><span data-zh="指导学生获校长奖 / 院长奖">Students supervised received President's / Dean's Awards</span></li>
+          <li><span class="mono">IWA · ISBS · IBA · JSWE</span><span data-zh="国际水协会等多个学会会员">Member of IWA, ISBS, IBA, JSWE and more</span></li>
+        </ul>
+      </div>
+      <div class="contact reveal">
+        <h4 data-zh="联系">Contact</h4>
+        <p data-zh="筑波大学 理科栋 B306<br>日本 茨城县 筑波市 天王台 1-1-1">Natural Science Building B306<br>University of Tsukuba, 1-1-1 Tennodai, Tsukuba, Ibaraki, Japan</p>
+        <p><a href="mailto:lei.zhongfang.gu@u.tsukuba.ac.jp">lei.zhongfang.gu@u.tsukuba.ac.jp</a></p>
+        <div class="links">
+          <a class="chip" href="https://scholar.google.com/citations?user=VLVoKUsAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+          <a class="chip" href="https://trios.tsukuba.ac.jp/en/researcher/0000003223" target="_blank" rel="noopener">TRIOS ↗</a>
+          <a class="chip" href="https://orcid.org/0000-0002-0479-6179" target="_blank" rel="noopener">ORCID ↗</a>
+          <a class="chip" href="https://researchmap.jp/Lei_Zhongfang?lang=ja" target="_blank" rel="noopener">researchmap ↗</a>
+          <a class="chip" href="https://www.researchgate.net/profile/Zhongfang-Lei" target="_blank" rel="noopener">ResearchGate ↗</a>
+        </div>
+        <p class="join" data-zh="欢迎对颗粒污泥、水热处理、微藻与资源回收感兴趣的学生与合作者联系。">Students and collaborators interested in granular sludge, hydrothermal processing, microalgae and resource recovery are welcome to get in touch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="big-mark gold-text">LEI Lab</div>
+  <p class="mono small" id="footUpdated"></p>
+  <p class="small muted">© LEI Zhongfang Lab · University of Tsukuba</p>
+</footer>
+
+<script src="js/main.js?v=25"></script>
+<script src="js/granule.js?v=25"></script>
+<script src="js/fx.js?v=25"></script>
+<script type="module" src="js/lab3d.js?v=25"></script>
+</body>
+</html>

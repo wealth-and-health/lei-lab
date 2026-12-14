@@ -1,0 +1,8 @@
+# local tool settings
+.claude/
+__pycache__/
+*.pyc
+
+# private / third-party source material: kept on your computer, never published
+docs/portrait-refs/
+img/portrait/source.jpg
