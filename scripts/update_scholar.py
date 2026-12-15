@@ -101,17 +101,29 @@ def from_scholar():
 
 
 def from_serpapi(key):
-    q = urllib.parse.urlencode({"engine": "google_scholar_author", "author_id": USER_ID,
-                                "hl": "en", "num": 100, "sort": "pubdate", "api_key": key})
-    d = json.loads(get("https://serpapi.com/search.json?" + q))
+    # SerpAPI returns at most 100 papers per call: page through all of them
+    # (~4 calls a day for ~400 papers ≈ 120 of the free 250 searches a month)
+    def page(start):
+        q = urllib.parse.urlencode({"engine": "google_scholar_author", "author_id": USER_ID,
+                                    "hl": "en", "num": 100, "start": start, "sort": "pubdate", "api_key": key})
+        return json.loads(get("https://serpapi.com/search.json?" + q))
+    d = page(0)
     t = d["cited_by"]["table"]
+    arts = list(d.get("articles", []))
+    start = 100
+    while len(arts) == start and start < 800:
+        more = page(start).get("articles", [])
+        arts += more
+        if len(more) < 100:
+            break
+        start += 100
     pubs = [{
         "title": a.get("title", ""), "authors": a.get("authors", ""),
         "venue": a.get("publication", ""),
         "citations": (a.get("cited_by") or {}).get("value") or 0,
         "year": int(a["year"]) if str(a.get("year", "")).isdigit() else None,
         "link": a.get("link", ""),
-    } for a in d.get("articles", [])]
+    } for a in arts]
     return {
         "name": d["author"]["name"],
         "interests": [i["title"] for i in d["author"].get("interests", [])],
@@ -149,6 +161,10 @@ def main():
     if not data:
         print("No new data; keeping previous file.")
         return 0
+
+    # never let the paper list shrink: keep earlier papers the new fetch did not return
+    seen = {p["title"].strip().lower() for p in data["publications"]}
+    data["publications"] += [p for p in old.get("publications", []) if p.get("title", "").strip().lower() not in seen]
 
     now = datetime.now(timezone.utc)
     data["updated"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
