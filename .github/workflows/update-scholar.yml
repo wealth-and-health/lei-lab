@@ -2,7 +2,7 @@ name: Update Google Scholar data
 
 on:
   schedule:
-    - cron: "17 21 * * *"   # every day 21:17 UTC (= 06:17 Japan time)
+    - cron: "17 21 */2 * *"   # every 2 days, 21:17 UTC (= 06:17 Japan time next morning)
   workflow_dispatch:         # allow manual "Run workflow" button
 
 permissions:
