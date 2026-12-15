@@ -14,6 +14,8 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const ROOMS = {
   A104: {
@@ -152,7 +154,7 @@ const TOUCH = matchMedia('(hover:none)').matches;
 let started = false;
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !started) { started = true; o.disconnect(); init(); } }, { rootMargin: '400px' }).observe(stage);
 
-function init() {
+async function init() {
   const lang = () => (window.LAB_LANG ? window.LAB_LANG() : 'en');
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(1.25, devicePixelRatio));   // fill-rate bound: higher ratios cost a lot of smoothness
@@ -245,12 +247,105 @@ function init() {
   }
 
   const world = new THREE.Group(); scene.add(world);
+  const pickables = [], floors = {}, groups = {}, fadeSets = [], anim = [];
+  const TRIM = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 1, roughness: .3 });
+  function group(id) { const g = new THREE.Group(); g.userData.item = id; world.add(g); groups[id] = g; pickables.push(g); return g; }
+
+  /* ---------- the lab model: models/lab.glb (built by Codex from the photos), procedural model as fallback ----------
+     ✎ To update the model: export a new .glb with the same node names and compress it with
+       npx @gltf-transform/cli meshopt <input>.glb models/lab.glb
+     Node names → the station they belong to (clicking a node opens that station): */
+  const MODEL_URL = 'models/lab.glb?v=1';
+  const NODE_STATION = {
+    mother: ['A104_MotherRack', 'A104_Mother_Lit', 'A104_Mother_Shielded', 'A104_SmallRack', 'A104_Drum'],
+    photobench: ['A104_Photobioreactors', 'A104_Wash'],
+    sink: ['WindowBench_-4.6', 'WindowBench_-1.75'],
+    chem: ['A104_Reagents0', 'A104_Reagents1', 'A104_Reagents2', 'A104_PeriodicTable'],
+    hood: ['A104_FumeHood', 'A104_Glassware'],
+    centrifuge: ['A104_Centrifuge'],
+    hydro: ['A104_Hydrothermal', 'A104_SouthCabinet', 'A104_Coats'],
+    gcms: ['A105_GCMS_West', 'A105_GCMS_East'],
+    hplc: ['A105_HPLC'],
+    ic: ['A105_IC'],
+    gc: ['A105_GC8A'],
+    spectro: ['A105_UV1900'],
+    algae: ['WindowBench_2.2', 'WindowBench_4.6', 'A105_Fridge', 'A105_Stock', 'A105_Chromatography', 'A105_Microscopy', 'A105_Culture', 'A105_StereoMicroscope', 'A105_AnalysisStation'],
+    farm: ['A105_GrowRack', 'A105_Autoclave', 'A105_Incubator'],
+    store: ['A105_Consumables_1', 'A105_Consumables_2', 'A105_Consumables_3', 'A105_Consumables_4', 'A105_Consumables_5', 'A105_Consumables_6'],
+    desks: ['A105_Desk_1.425', 'A105_Desk_2.575'],
+  };
+  function buildFromGLB(root) {
+    const byName = {}; root.children.slice().forEach(o => byName[o.name] = o);
+    const used = new Set();
+    Object.entries(NODE_STATION).forEach(([id, names]) => {
+      const g = group(id);
+      names.forEach(n => { if (byName[n]) { g.add(byName[n]); used.add(n); } });
+    });
+    // split the architecture into: west wall, north wall (+ windows), everything else — so the two tall walls can fade
+    const arch = byName.Architecture; used.add('Architecture');
+    const west = [], north = [];
+    if (arch) {
+      arch.updateMatrixWorld(true);
+      const parts = arch.isMesh ? [arch] : arch.children.filter(c => c.isMesh);
+      const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+      parts.forEach(m => {
+        const src = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry;
+        const P = src.attributes.position, N = src.attributes.normal;
+        const bins = { w: [[], []], n: [[], []], r: [[], []] };
+        for (let t = 0; t < P.count; t += 3) {
+          for (let k = 0; k < 3; k++) v[k].fromBufferAttribute(P, t + k).applyMatrix4(m.matrixWorld);
+          const cx = (v[0].x + v[1].x + v[2].x) / 3, cy = (v[0].y + v[1].y + v[2].y) / 3, cz = (v[0].z + v[1].z + v[2].z) / 3;
+          const bin = cy > .03 && cz < -5.08 ? 'n' : cy > .03 && cx < -7.8 ? 'w' : 'r';
+          for (let k = 0; k < 3; k++) {
+            bins[bin][0].push(v[k].x, v[k].y, v[k].z);
+            if (N) { const nn = new THREE.Vector3().fromBufferAttribute(N, t + k).transformDirection(m.matrixWorld); bins[bin][1].push(nn.x, nn.y, nn.z); }
+          }
+        }
+        Object.entries(bins).forEach(([b, [pos, nor]]) => {
+          if (!pos.length) return;
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+          if (nor.length) g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); else g.computeVertexNormals();
+          const mesh = new THREE.Mesh(g, b === 'r' ? m.material : m.material.clone());
+          world.add(mesh);
+          if (b === 'w') west.push(mesh); else if (b === 'n') north.push(mesh);
+        });
+      });
+    }
+    fadeSets.push({ n: new THREE.Vector3(-1, 0, 0), meshes: west, k: 1 }, { n: new THREE.Vector3(0, 0, -1), meshes: north, k: 1 });
+    fadeSets.forEach(f => f.meshes.forEach(m => { m.material.transparent = true; m.userData.op0 = m.material.opacity; }));
+    // everything else (stools, buckets, clocks, plants, gas cylinders...) is scenery
+    Object.keys(byName).forEach(n => { if (!used.has(n)) world.add(byName[n]); });
+    // materials: shadows, glass, skin-aware gold trim, gentle pulses on heaters and grow lights
+    const pulse = {};
+    world.traverse(o => {
+      if (!o.isMesh) return;
+      const m = o.material;
+      o.castShadow = o.receiveShadow = !m.transparent;
+      if (m.transparent) m.depthWrite = false;
+      if (m.name === 'd4af37') m.userData.skinGold = true;
+      if (m.name === 'ff7824' || m.name === 'ff5fd8') { pulse[m.name] = m; m.userData.e0 = m.emissiveIntensity; }
+    });
+    anim.push(t => {
+      if (pulse.ff7824) pulse.ff7824.emissiveIntensity = pulse.ff7824.userData.e0 * (.8 + Math.sin(t * .0018) * .25);
+      if (pulse.ff5fd8) pulse.ff5fd8.emissiveIntensity = pulse.ff5fd8.userData.e0 * (1 + Math.sin(t * .0016) * .15);
+    });
+    // the star: a soft green glow and a breathing gold ring around the mother reactors
+    const ring = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.07, 64), new THREE.MeshBasicMaterial({ color: 0xf6e3a1, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false }));
+    ring.rotation.x = -Math.PI / 2; ring.position.set(-7.4, .02, -4.62); groups.mother.add(ring);
+    const lamp = new THREE.PointLight(0x9be36b, 3, 3.2, 1.6); lamp.position.set(-7.0, 1.0, -4.6); groups.mother.add(lamp);
+    anim.push(t => { const s = 1 + Math.sin(t * .003) * .06; ring.scale.set(s, s, s); ring.material.opacity = .55 + Math.sin(t * .003) * .35; lamp.intensity = 2.4 + Math.sin(t * .002) * .8; });
+  }
+
+  let glb = null;
+  try { glb = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL_URL); }
+  catch (e) { console.warn('Lab model could not be loaded; using the built-in model.', e); }
+  if (glb) buildFromGLB(glb.scene);
+  else {
   box(16.7, .62, 11.7, M('#7b5536', { roughness: .75 }), 0, -.74, 0, world);          // slab
   box(16.62, .16, 11.62, M('#e0d3b6', { roughness: .8 }), 0, -.16, 0, world);           // floor build-up, visible on the edge
-  const TRIM = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 1, roughness: .3 });
   box(16.9, .06, 11.9, TRIM, 0, -.8, 0, world);
 
-  const pickables = [], floors = {}, groups = {};
   function floor(rect, base, grout, id, rough = .55) {
     const [x, z, w, d] = rect;
     const tex = tileTex(base, grout); tex.repeat.set(w / 1.8, d / 1.8);
@@ -279,7 +374,7 @@ function init() {
     });
   }
   const H = 2.55;
-  const mark = () => world.children.length, fadeSets = [];
+  const mark = () => world.children.length;
   let i0 = mark(); wall(-8, -5.5, 8, -5.5, H);              // north (windows)
   const northA = [i0, mark()];
   i0 = mark(); wall(-8, -5.5, -8, 5.5, H);                  // west
@@ -312,7 +407,6 @@ function init() {
     f.meshes.forEach(m => { m.material = m.material.clone(); m.material.transparent = true; m.userData.op0 = m.material.opacity; });
     f.k = 1;
   });
-  function group(id, room) { const g = new THREE.Group(); g.userData.item = id; world.add(g); groups[id] = g; pickables.push(g); return g; }
 
   /* ---------- reusable furniture ---------- */
   function bench(p, x, z, w, d, top = BLACKTOP, rot = 0) {
@@ -397,8 +491,7 @@ function init() {
     return c;
   }
   // granular sludge inside a glass column: instanced granules + rising bubbles
-  const anim = [];
-  const GRAN = [M('#6aa84f', { roughness: .5 }), M('#9a7a3a', { roughness: .5 }), M('#3f8a3a', { roughness: .5 })];
+  const GRAN =[M('#6aa84f', { roughness: .5 }), M('#9a7a3a', { roughness: .5 }), M('#3f8a3a', { roughness: .5 })];
   const BUBBLE = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .75, roughness: .1 });
   const dm = new THREE.Object3D();
   function column(p, x, y, z, r, h, liquid, nGran, nBub, granSize = .03) {
@@ -880,6 +973,7 @@ function init() {
       box(.12, .02, .03, M('#222'), x + .04, .57, z, world);
     });
   })();
+  }   // end of the built-in (fallback) model
 
   /* ---------- room titles on the floor (gold) ---------- */
   function floorText(txt, x, z) {
@@ -1041,6 +1135,18 @@ function init() {
      is merged with the others that share its material into one mesh. The originals stay in place but hidden, so
      clicking (raycasting) still finds the exact instrument; moving parts, instanced meshes, glass and the fading
      walls are left as they are. */
+  // the compressed .glb stores positions/normals as quantized integers; transforming those in place would overflow,
+  // so convert every attribute to plain floats before baking
+  function toFloat(g) {
+    Object.keys(g.attributes).forEach(k => {
+      const a = g.attributes[k];
+      if (a.array instanceof Float32Array && !a.normalized && !a.isInterleavedBufferAttribute) return;
+      const s = a.itemSize, arr = new Float32Array(a.count * s), get = ['getX', 'getY', 'getZ', 'getW'];
+      for (let i = 0; i < a.count; i++) for (let c = 0; c < s; c++) arr[i * s + c] = a[get[c]](i);
+      g.setAttribute(k, new THREE.BufferAttribute(arr, s));
+    });
+    return g;
+  }
   (function bakeStatic() {
     world.updateMatrixWorld(true);
     const inv = world.matrixWorld.clone().invert(), m4 = new THREE.Matrix4();
@@ -1057,7 +1163,7 @@ function init() {
     });
     buckets.forEach(list => {
       if (list.length < 2) return;
-      const geos = list.map(o => { const g = o.geometry.clone(); g.applyMatrix4(m4.multiplyMatrices(inv, o.matrixWorld)); return g; });
+      const geos = list.map(o => { const g = toFloat(o.geometry.clone()); g.applyMatrix4(m4.multiplyMatrices(inv, o.matrixWorld)); return g; });
       const merged = mergeGeometries(geos, false); geos.forEach(g => g.dispose());
       if (!merged) return;
       const mm = new THREE.Mesh(merged, list[0].material);
