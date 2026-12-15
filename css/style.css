@@ -484,3 +484,17 @@ html[data-skin="mint"] ::selection{color:#fff}
   #granuleSvg{filter:none}
   .hp-halo::after{animation:none}
 }
+
+/* ---- phones, part 2 ----
+   1. the film-grain overlay is a full-screen fixed layer blended over everything: on a phone the whole page
+      has to be re-blended on every scroll frame, which is the main source of the stutter → off on phones
+   2. granule story: the picture stays pinned at the top on a solid band and the text scrolls up underneath it,
+      so the two never overlap */
+@media (hover:none),(max-width:860px){
+  body::after{display:none}
+  .story-visual{position:sticky;top:0;height:44vh;z-index:3;background:var(--bg2);margin:0 -20px;padding:64px 20px 0;box-sizing:content-box}   /* solid all the way up, so nothing shows when the menu bar hides */
+  .story-visual::after{content:"";position:absolute;left:0;right:0;bottom:-36px;height:36px;background:linear-gradient(var(--bg2),transparent);pointer-events:none}
+  .story-steps{z-index:1}
+  .step{background:none;min-height:70vh;padding:48px 0 30px}
+  .gx-lens{left:-2%;bottom:2%;width:28%}
+}
