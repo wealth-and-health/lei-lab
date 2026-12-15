@@ -151,7 +151,17 @@ const INVENTORY = [
 const host = document.getElementById('lab3d');
 const stage = document.getElementById('labStage');
 const TOUCH = matchMedia('(hover:none)').matches;
+const LITE = TOUCH || matchMedia('(max-width:860px)').matches;   // phones & small tablets: lighter rendering
 let started = false;
+// the page's own scrolling: the lab pauses drawing (and postpones heavy setup work) while the visitor scrolls
+let lastScroll = 0;
+addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+const scrollIdle = () => new Promise(res => {
+  (function check() {
+    if (performance.now() - lastScroll < 220) return setTimeout(check, 120);
+    (window.requestIdleCallback || (f => setTimeout(f, 1)))(() => res(), { timeout: 400 });
+  })();
+});
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !started) { started = true; o.disconnect(); init(); } }, { rootMargin: '400px' }).observe(stage);
 
 async function init() {
@@ -340,7 +350,7 @@ async function init() {
   let glb = null;
   try { glb = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL_URL); }
   catch (e) { console.warn('Lab model could not be loaded; using the built-in model.', e); }
-  if (glb) buildFromGLB(glb.scene);
+  if (glb) { await scrollIdle(); buildFromGLB(glb.scene); }
   else {
   box(16.7, .62, 11.7, M('#7b5536', { roughness: .75 }), 0, -.74, 0, world);          // slab
   box(16.62, .16, 11.62, M('#e0d3b6', { roughness: .8 }), 0, -.16, 0, world);           // floor build-up, visible on the edge
@@ -1118,7 +1128,7 @@ async function init() {
     const halfH = Math.max(7.6, 10.4 / a);            // fit the 16 m wide model on narrow screens
     cam.left = -halfH * a; cam.right = halfH * a; cam.top = halfH; cam.bottom = -halfH; cam.updateProjectionMatrix();
     renderer.setSize(w, h);
-    if (typeof composer !== 'undefined') composer.setSize(w, h);
+    if (typeof composer !== 'undefined' && !LITE) composer.setSize(w, h);   // phones never use the effect passes
   }
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, cam));
@@ -1147,6 +1157,7 @@ async function init() {
     });
     return g;
   }
+  await scrollIdle();
   (function bakeStatic() {
     world.updateMatrixWorld(true);
     const inv = world.matrixWorld.clone().invert(), m4 = new THREE.Matrix4();
@@ -1174,7 +1185,12 @@ async function init() {
   })();
 
   let perf = { n: 0, t: 0, done: false };
-  addEventListener('resize', resize); resize();
+  // phones: ignore height-only resizes (the URL bar showing/hiding while scrolling) — resizing the canvas is costly
+  let lastW = 0;
+  addEventListener('resize', () => { if (TOUCH && Math.abs(stage.clientWidth - lastW) < 2) return; lastW = stage.clientWidth; resize(); });
+  resize(); lastW = stage.clientWidth;
+  // compile every shader up front (in parallel where the browser allows) instead of stalling on the first frames
+  try { await scrollIdle(); await renderer.compileAsync(scene, cam); } catch (e) { /* older browsers compile on first draw */ }
   world.position.y = -5; world.scale.setScalar(.92);
   const intro0 = performance.now();
 
@@ -1205,7 +1221,8 @@ async function init() {
   function loop(t) {
     requestAnimationFrame(loop);
     if (!visible) return;
-    if (window.__lenis && window.__lenis.isScrolling && !tween && !dragging && t - intro0 > 1800) return;
+    // the page is scrolling (wheel via Lenis, or a finger swipe on a phone): keep the last frame, let the scroll have the GPU
+    if (((window.__lenis && window.__lenis.isScrolling) || performance.now() - lastScroll < 160) && !tween && !dragging && t - intro0 > 1800) { dirty = true; return; }
     const ip = Math.min(1, (t - intro0) / 1700), ie = 1 - Math.pow(1 - ip, 3);
     world.position.y = -5 * (1 - ie); world.scale.setScalar(.92 + .08 * ie);
     if (ip < 1 || !perf.shadowDone) { renderer.shadowMap.needsUpdate = true; if (ip >= 1) perf.shadowDone = true; }
@@ -1222,7 +1239,7 @@ async function init() {
     if (moving) { stillSince = t; aoMix = 0; }
     const settled = t - stillSince > 180;
     // when settled and the AO has fully faded in, only redraw ~20x a second (ambient animations) unless something changed
-    if (!moving && settled && aoMix >= 1 && !dirty && t - lastDraw < 50) return;
+    if (!moving && settled && (aoMix >= 1 || LITE) && !dirty && t - lastDraw < (LITE ? 100 : 50)) return;
     dirty = false; lastDraw = t;
     anim.forEach(f => f(t));
     v.copy(cam.position).sub(controls.target).setY(0).normalize();
@@ -1235,10 +1252,13 @@ async function init() {
         if (wasSolid !== f.k > .9) renderer.shadowMap.needsUpdate = true;
       }
     });
-    if (settled && aoOK) { aoMix = Math.min(1, aoMix + .12); gtao.enabled = true; gtao.blendIntensity = .95 * aoMix * aoMix; }
-    else gtao.enabled = false;
-    bloom.enabled = settled;   // the soft glow is also skipped while moving (it only touches a few lit parts)
-    composer.render();
+    if (LITE) renderer.render(scene, cam);   // phones: no ambient-occlusion / bloom passes — one plain, fast draw
+    else {
+      if (settled && aoOK) { aoMix = Math.min(1, aoMix + .12); gtao.enabled = true; gtao.blendIntensity = .95 * aoMix * aoMix; }
+      else gtao.enabled = false;
+      bloom.enabled = settled;   // the soft glow is also skipped while moving (it only touches a few lit parts)
+      composer.render();
+    }
     // performance guard: if frames while moving stay slow (measured as the real frame interval), drop to a lower resolution
     if (!perf.done && ip >= 1) {
       const dt = perf.prev ? t - perf.prev : 0; perf.prev = t;
@@ -1246,6 +1266,7 @@ async function init() {
       if (perf.n === 40) {
         perf.done = true;
         if (perf.t / perf.n > 22 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); composer.setPixelRatio(1); resize(); renderer.shadowMap.needsUpdate = true; }
+        else if (LITE && perf.t / perf.n > 26) { sun.shadow.radius = 1; renderer.shadowMap.type = THREE.BasicShadowMap; scene.traverse(o => o.material && (o.material.needsUpdate = true)); renderer.shadowMap.needsUpdate = true; }   // still slow: cheapest shadows
       }
     }
     const w = SW, h = SH;

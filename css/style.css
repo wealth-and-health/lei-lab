@@ -470,3 +470,17 @@ html[data-skin="mint"] .gx-lens{box-shadow:0 0 0 6px rgba(245,250,246,.9),0 0 40
 html[data-skin="mint"] .lab-sec{background:radial-gradient(80% 60% at 50% 70%,#e2f2e8,var(--bg) 70%)}
 html[data-skin="mint"] .loader{background:var(--bg)}
 html[data-skin="mint"] ::selection{color:#fff}
+
+/* ---- phones: keep the granule story and the lab smooth while scrolling ----
+   big blurred drop-shadows, an always-running float animation and a soft-edged mask on a zooming image
+   force the phone to repaint the whole picture every frame: swap them for cheap equivalents */
+@media (hover:none),(max-width:860px){
+  .gx-base{animation:none;filter:none}
+  .gx-stage{will-change:transform}
+  .gx-clip{-webkit-mask:none;mask:none;border-radius:50%;inset:-2%}
+  .gx-clip .gx-stage{inset:2%}
+  .gx-ring{animation:none}
+  .gx-lens{box-shadow:0 0 0 4px rgba(var(--bgc),.85)}
+  #granuleSvg{filter:none}
+  .hp-halo::after{animation:none}
+}

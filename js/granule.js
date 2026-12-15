@@ -24,16 +24,23 @@
   const visual = document.querySelector('.story-visual');
   if (!visual) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // phones: smaller images, fewer particles, a low-res canvas at ~30 fps, nothing drawn while the page scrolls
+  const LITE = matchMedia('(hover:none), (max-width:860px)').matches;
+  const SUF = LITE ? '-m.webp' : '.jpg';
 
   const probe = new Image();
   probe.onload = build;
-  probe.src = BASE + 'cutaway.png';
+  probe.onerror = () => { if (!probe.src.endsWith('.png')) probe.src = BASE + 'cutaway.png'; };
+  probe.decoding = 'async';
+  probe.src = BASE + (LITE ? 'cutaway-m.webp' : 'cutaway.webp');
+  let lastScroll = 0;
+  addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
 
   function build() {
     visual.classList.add('img-mode');
     const wrap = document.createElement('div'); wrap.className = 'gx';
     wrap.innerHTML = `<div class="gx-clip"><div class="gx-stage"><img class="gx-base" alt="Cut-away of an algal-bacterial granule" src="${probe.src}"><canvas class="gx-fx"></canvas></div></div>
-      <div class="gx-lens">${CLOSE.map((n, i) => `<img data-i="${i}" alt="" src="${BASE + n}.jpg" onerror="this.remove()">`).join('')}<span class="gx-ring"></span></div>`;
+      <div class="gx-lens">${CLOSE.map((n, i) => `<img data-i="${i}" alt="" decoding="async" src="${BASE + n + SUF}" onerror="this.remove()">`).join('')}<span class="gx-ring"></span></div>`;
     visual.insertBefore(wrap, visual.querySelector('.story-legend'));
     const stage = wrap.querySelector('.gx-stage'), cv = wrap.querySelector('.gx-fx'), g = cv.getContext('2d');
     const lensImgs = [...wrap.querySelectorAll('.gx-lens img')];
@@ -50,21 +57,29 @@
     }
     document.addEventListener('storystep', e => setStep(e.detail));
     setStep(+(document.querySelector('.step.on')?.dataset.step || 0));
-    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+    if (!LITE) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 
     // particles in granule space: centre (0,0), radius 1 = granule edge
-    const P = Array.from({ length: 140 }, () => ({ a: Math.random() * 6.283, r: Math.random(), s: Math.random(), k: Math.random() }));
-    function resize() { const b = cv.getBoundingClientRect(); cv.width = b.width * Math.min(2, devicePixelRatio); cv.height = b.height * Math.min(2, devicePixelRatio); }
+    const P = Array.from({ length: LITE ? 60 : 140 }, () => ({ a: Math.random() * 6.283, r: Math.random(), s: Math.random(), k: Math.random() }));
+    const DPR = LITE ? 1 : Math.min(2, devicePixelRatio);
+    let rw = 0;
+    function resize() { const b = cv.getBoundingClientRect(); if (LITE && Math.abs(b.width - rw) < 2) return; rw = b.width; cv.width = b.width * DPR; cv.height = b.height * DPR; }   // phones fire resize when the URL bar hides: ignore height-only changes
     addEventListener('resize', resize); resize();
-    let visible = true;
+    let visible = true, lastF = 0;
     new IntersectionObserver(es => visible = es[0].isIntersecting).observe(wrap);
 
     function frame(now) {
       requestAnimationFrame(frame);
       if (!visible) return;
-      sx += (mx - sx) * .05; sy += (my - sy) * .05;
-      stage.style.setProperty('--px', (sx * -14).toFixed(2) + 'px');
-      stage.style.setProperty('--py', (sy * -14).toFixed(2) + 'px');
+      if (LITE && (now - lastF < 33 || now - lastScroll < 120)) return;
+      lastF = now;
+      if (!LITE) {
+        sx += (mx - sx) * .05; sy += (my - sy) * .05;
+        if (Math.abs(mx - sx) > .001 || Math.abs(my - sy) > .001) {
+          stage.style.setProperty('--px', (sx * -14).toFixed(2) + 'px');
+          stage.style.setProperty('--py', (sy * -14).toFixed(2) + 'px');
+        }
+      }
       const W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) * .4, t = now / 1000;
       const fade = Math.min(1, (now - t0) / 900);
       g.clearRect(0, 0, W, H);
