@@ -3153,7 +3153,7 @@
   }
  ],
  "source": "serpapi",
- "updated": "2026-12-15T13:03:21Z",
+ "updated": "2026-12-16T09:31:19Z",
  "profileUrl": "https://scholar.google.com/citations?user=VLVoKUsAAAAJ",
  "history": [
   {
@@ -3163,6 +3163,11 @@
   },
   {
    "date": "2026-12-15",
+   "citations": 16103,
+   "hindex": 71
+  },
+  {
+   "date": "2026-12-16",
    "citations": 16103,
    "hindex": 71
   }
