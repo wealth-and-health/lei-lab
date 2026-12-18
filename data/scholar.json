@@ -6,8 +6,8 @@
   "nutrients removal and recovery",
   "heavy metals"
  ],
- "citations": 16103,
- "citations5y": 11694,
+ "citations": 16127,
+ "citations5y": 11713,
  "hindex": 71,
  "hindex5y": 61,
  "i10": 257,
@@ -35,7 +35,7 @@
   },
   {
    "year": 2016,
-   "citations": 467
+   "citations": 468
   },
   {
    "year": 2017,
@@ -43,7 +43,7 @@
   },
   {
    "year": 2018,
-   "citations": 621
+   "citations": 622
   },
   {
    "year": 2019,
@@ -51,11 +51,11 @@
   },
   {
    "year": 2020,
-   "citations": 1072
+   "citations": 1075
   },
   {
    "year": 2021,
-   "citations": 1410
+   "citations": 1413
   },
   {
    "year": 2022,
@@ -67,7 +67,7 @@
   },
   {
    "year": 2024,
-   "citations": 2068
+   "citations": 2069
   },
   {
    "year": 2025,
@@ -75,7 +75,7 @@
   },
   {
    "year": 2026,
-   "citations": 2170
+   "citations": 2185
   }
  ],
  "publications": [
@@ -179,7 +179,7 @@
    "title": "Algal-bacterial granular sludge process for sustainable wastewater treatment: Technological advances and challenges",
    "authors": "X Chen, Q Wang, Q Xu, J Wang, Z Lei, DJ Lee",
    "venue": "Water Research 289, 124906, 2026",
-   "citations": 46,
+   "citations": 47,
    "year": 2026,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:CB2v5VPnA5kC"
   },
@@ -371,7 +371,7 @@
    "title": "Nanobubble technology to enhance energy recovery from anaerobic digestion of organic solid wastes: Potential mechanisms and recent advancements",
    "authors": "T Hou, H Song, Z Cui, C He, L Liu, P Li, G Li, Q Zhang, Z Zhang, Z Lei, ...",
    "venue": "Science of The Total Environment 931, 172885, 2024",
-   "citations": 25,
+   "citations": 26,
    "year": 2024,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:wMgC3FpKEyYC"
   },
@@ -979,7 +979,7 @@
    "title": "Integrating anaerobic digestion with microbial electrolysis cell for performance enhancement: A review",
    "authors": "W Wang, DJ Lee, Z Lei",
    "venue": "Bioresource Technology 344, 126321, 2022",
-   "citations": 107,
+   "citations": 108,
    "year": 2022,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:YohjEiUPhakC"
   },
@@ -1059,7 +1059,7 @@
    "title": "Alleviation of ammonia inhibition via nano-bubble water supplementation during anaerobic digestion of ammonia-rich swine manure: buffering capacity promotion and methane …",
    "authors": "Y Fan, X Yang, Z Lei, Z Zhang, M Kobayashi, Y Adachi, K Shimizu",
    "venue": "Bioresource technology 333, 125131, 2021",
-   "citations": 44,
+   "citations": 45,
    "year": 2021,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:xtoqd-5pKcoC"
   },
@@ -1099,7 +1099,7 @@
    "title": "Novel insight into enhanced recoverability of acidic inhibition to anaerobic digestion with nano-bubble water supplementation",
    "authors": "Y Fan, X Yang, Z Lei, Y Adachi, M Kobayashi, Z Zhang, K Shimizu",
    "venue": "Bioresource technology 326, 124782, 2021",
-   "citations": 36,
+   "citations": 37,
    "year": 2021,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:S16KYo8Pm5AC"
   },
@@ -1107,7 +1107,7 @@
    "title": "Enhanced energy recovery via separate hydrogen and methane production from two-stage anaerobic digestion of food waste with nanobubble water supplementation",
    "authors": "T Hou, J Zhao, Z Lei, K Shimizu, Z Zhang",
    "venue": "Science of The Total Environment 761, 143234, 2021",
-   "citations": 83,
+   "citations": 84,
    "year": 2021,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:WZBGuue-350C"
   },
@@ -1211,7 +1211,7 @@
    "title": "Enhanced biosorption of Cr (VI) from synthetic wastewater using algal-bacterial aerobic granular sludge: Batch experiments, kinetics and mechanisms",
    "authors": "X Yang, Z Zhao, Y Yu, K Shimizu, Z Zhang, Z Lei, DJ Lee",
    "venue": "Separation and Purification Technology 251, 117323, 2020",
-   "citations": 106,
+   "citations": 107,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:hMsQuOkrut0C"
   },
@@ -1243,7 +1243,7 @@
    "title": "Effect of nano-bubble water on high solid anaerobic digestion of pig manure: Focus on digestion stability, methanogenesis performance and related mechanisms",
    "authors": "Y Fan, Z Lei, X Yang, M Kobayashi, Y Adachi, Z Zhang, K Shimizu",
    "venue": "Bioresource technology 315, 123793, 2020",
-   "citations": 60,
+   "citations": 61,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:KUbvn5osdkgC"
   },
@@ -1259,7 +1259,7 @@
    "title": "Supplementation of O2-containing gas nanobubble water to enhance methane production from anaerobic digestion of cellulose",
    "authors": "X Wang, T Yuan, Z Lei, M Kobayashi, Y Adachi, K Shimizu, DJ Lee, ...",
    "venue": "Chemical Engineering Journal 398, 125652, 2020",
-   "citations": 109,
+   "citations": 110,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:4MWp96NkSFoC"
   },
@@ -1307,7 +1307,7 @@
    "title": "Simultaneous enhancement on lignin degradation and methane production from anaerobic co-digestion of waste activated sludge and alkaline lignin supplemented with N2-nanobubble …",
    "authors": "X Yang, J Nie, Y Wei, Z Zhao, K Shimizu, Z Lei, Z Zhang",
    "venue": "Bioresource Technology Reports 11, 100470, 2020",
-   "citations": 32,
+   "citations": 33,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:BwyfMAYsbu0C"
   },
@@ -1339,7 +1339,7 @@
    "title": "Improved methane production from corn straw using anaerobically digested sludge pre-augmented by nanobubble water",
    "authors": "X Wang, Z Lei, K Shimizu, Z Zhang, DJ Lee",
    "venue": "Bioresource Technology 311, 123479, 2020",
-   "citations": 41,
+   "citations": 42,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:AvfA0Oy_GE0C"
   },
@@ -1403,7 +1403,7 @@
    "title": "Enhanced solubilization of solid organics and methane production by anaerobic digestion of swine manure under nano-bubble water addition",
    "authors": "Y Fan, Z Lei, Z Guo, W Huang, D Wang, X Wang, Z Zhang, K Shimizu",
    "venue": "Bioresource Technology 299, 122512, 2020",
-   "citations": 42,
+   "citations": 43,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:yB1At4FlUx8C"
   },
@@ -1419,7 +1419,7 @@
    "title": "Enhanced hydrolysis and acidification of cellulose at high loading for methane production via anaerobic digestion supplemented with high mobility nanobubble water",
    "authors": "X Wang, T Yuan, Z Guo, H Han, Z Lei, K Shimizu, Z Zhang, DJ Lee",
    "venue": "Bioresource technology 297, 122499, 2020",
-   "citations": 81,
+   "citations": 82,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:0KyAp5RtaNEC"
   },
@@ -1499,7 +1499,7 @@
    "title": "Enhanced hydrolysis of waste activated sludge for methane production via anaerobic digestion under N2-nanobubble water addition",
    "authors": "X Yang, J Nie, D Wang, Z Zhao, M Kobayashi, Y Adachi, K Shimizu, Z Lei, ...",
    "venue": "Science of the Total Environment 693, 133524, 2019",
-   "citations": 99,
+   "citations": 101,
    "year": 2019,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:-_dYPAW6P2MC"
   },
@@ -1555,7 +1555,7 @@
    "title": "Effect of salinity on granulation, performance and lipid accumulation of algal-bacterial granular sludge",
    "authors": "F Meng, D Liu, W Huang, Z Lei, Z Zhang",
    "venue": "Bioresource Technology Reports 7, 100228, 2019",
-   "citations": 47,
+   "citations": 48,
    "year": 2019,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:7T2F9Uy0os0C"
   },
@@ -1659,7 +1659,7 @@
    "title": "Characteristics of ultra-fine bubble water and its trials on enhanced methane production from waste activated sludge",
    "authors": "D Wang, X Yang, C Tian, Z Lei, N Kobayashi, M Kobayashi, Y Adachi, ...",
    "venue": "Bioresource technology 273, 63-69, 2019",
-   "citations": 102,
+   "citations": 104,
    "year": 2019,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:WqliGbK-hY8C"
   },
@@ -1747,7 +1747,7 @@
    "title": "From powder to cloth: Facile fabrication of dense MOF-76 (Tb) coating onto natural silk fiber for feasible detection of copper ions",
    "authors": "J Li, X Yuan, Y Wu, X Ma, F Li, B Zhang, Y Wang, Z Lei, Z Zhang",
    "venue": "Chemical engineering journal 350, 637-644, 2018",
-   "citations": 64,
+   "citations": 65,
    "year": 2018,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:Mojj43d5GZwC"
   },
@@ -1939,7 +1939,7 @@
    "title": "Effects of different alkalis on hydrolysis of swine manure during dry anaerobic digestion and resultant nutrients availability",
    "authors": "T Yuan, W Huang, Z Lei, Z Zhao, Z Zhang",
    "venue": "International Biodeterioration & Biodegradation 123, 138-145, 2017",
-   "citations": 31,
+   "citations": 32,
    "year": 2017,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:R3hNpaxXUhUC"
   },
@@ -2331,7 +2331,7 @@
    "title": "Co-composting of livestock manure with rice straw: characterization and establishment of maturity evaluation system",
    "authors": "X Qian, G Shen, Z Wang, C Guo, Y Liu, Z Lei, Z Zhang",
    "venue": "Waste management 34 (2), 530-535, 2014",
-   "citations": 299,
+   "citations": 300,
    "year": 2014,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:qjMakFHDy7sC"
   },
@@ -2467,7 +2467,7 @@
    "title": "Immobilization of heavy metals in sewage sludge by using subcritical water technology",
    "authors": "W Shi, C Liu, D Ding, Z Lei, Y Yang, C Feng, Z Zhang",
    "venue": "Bioresource Technology 137, 18-24, 2013",
-   "citations": 259,
+   "citations": 260,
    "year": 2013,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:4JMBOYKVnBMC"
   },
@@ -2475,7 +2475,7 @@
    "title": "Adsorption of cesium from aqueous solution using agricultural residue–walnut shell: equilibrium, kinetic and thermodynamic modeling studies",
    "authors": "D Ding, Y Zhao, S Yang, W Shi, Z Zhang, Z Lei, Y Yang",
    "venue": "Water research 47 (7), 2563-2571, 2013",
-   "citations": 358,
+   "citations": 359,
    "year": 2013,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:TQgYirikUcIC"
   },
@@ -2675,7 +2675,7 @@
    "title": "Methane production from rice straw with acclimated anaerobic sludge: effect of phosphate supplementation",
    "authors": "Z Lei, J Chen, Z Zhang, N Sugiura",
    "venue": "Bioresource technology 101 (12), 4343-4348, 2010",
-   "citations": 257,
+   "citations": 258,
    "year": 2010,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:JV2RwH3_ST0C"
   },
@@ -3153,7 +3153,7 @@
   }
  ],
  "source": "serpapi",
- "updated": "2026-12-16T09:31:19Z",
+ "updated": "2026-12-18T00:41:25Z",
  "profileUrl": "https://scholar.google.com/citations?user=VLVoKUsAAAAJ",
  "history": [
   {
@@ -3169,6 +3169,11 @@
   {
    "date": "2026-12-16",
    "citations": 16103,
+   "hindex": 71
+  },
+  {
+   "date": "2026-12-18",
+   "citations": 16127,
    "hindex": 71
   }
  ]
