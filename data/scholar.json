@@ -6,8 +6,8 @@
   "nutrients removal and recovery",
   "heavy metals"
  ],
- "citations": 16127,
- "citations5y": 11713,
+ "citations": 16139,
+ "citations5y": 11725,
  "hindex": 71,
  "hindex5y": 61,
  "i10": 257,
@@ -35,7 +35,7 @@
   },
   {
    "year": 2016,
-   "citations": 468
+   "citations": 467
   },
   {
    "year": 2017,
@@ -55,15 +55,15 @@
   },
   {
    "year": 2021,
-   "citations": 1413
+   "citations": 1420
   },
   {
    "year": 2022,
-   "citations": 1849
+   "citations": 1850
   },
   {
    "year": 2023,
-   "citations": 1962
+   "citations": 1961
   },
   {
    "year": 2024,
@@ -71,11 +71,11 @@
   },
   {
    "year": 2025,
-   "citations": 2199
+   "citations": 2198
   },
   {
    "year": 2026,
-   "citations": 2185
+   "citations": 2189
   }
  ],
  "publications": [
@@ -291,7 +291,7 @@
    "title": "Promoted decomposition in straw return to double-cropped rice fields controls soil acidity, increases soil fertility and improves rice yield",
    "authors": "N Zhang, L Bai, X Wei, T Li, Y Tang, X Zeng, Z Lei, J Wen, S Su",
    "venue": "Chemical Engineering Journal 509, 161309, 2025",
-   "citations": 32,
+   "citations": 33,
    "year": 2025,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:7Hz3ACDFbsoC"
   },
@@ -1123,7 +1123,7 @@
    "title": "Ionic response of algal-bacterial granular sludge system during biological phosphorus removal from wastewater",
    "authors": "J Wang, Z Lei, C Tian, S Liu, Q Wang, K Shimizu, Z Zhang, Y Adachi, ...",
    "venue": "Chemosphere 264, 128534, 2021",
-   "citations": 75,
+   "citations": 76,
    "year": 2021,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:M7yex6snE4oC"
   },
@@ -1203,7 +1203,7 @@
    "title": "Well-to-wheel analysis of energy consumption, greenhouse gas and air pollutants emissions of hydrogen fuel cell vehicle in China",
    "authors": "Q Wang, M Xue, BL Lin, Z Lei, Z Zhang",
    "venue": "Journal of Cleaner Production 275, 123061, 2020",
-   "citations": 189,
+   "citations": 190,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:gsN89kCJA0AC"
   },
@@ -1395,7 +1395,7 @@
    "title": "Rapid establishment and stable performance of a new algal-bacterial granule system from conventional bacterial aerobic granular sludge and preliminary analysis of mechanisms …",
    "authors": "Y Zhang, X Dong, S Liu, Z Lei, K Shimizu, Z Zhang, Y Adachi, DJ Lee",
    "venue": "Journal of Water Process Engineering 34, 101073, 2020",
-   "citations": 99,
+   "citations": 100,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:ipzZ9siozwsC"
   },
@@ -1523,7 +1523,7 @@
    "title": "Effects of nanobubble water on the growth of Lactobacillus acidophilus 1028 and its lactic acid production",
    "authors": "Z Guo, X Wang, H Wang, B Hu, Z Lei, M Kobayashi, Y Adachi, K Shimizu, ...",
    "venue": "RSC advances 9 (53), 30760-30767, 2019",
-   "citations": 69,
+   "citations": 70,
    "year": 2019,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:uJ-U7cs_P_0C"
   },
@@ -1635,7 +1635,7 @@
    "title": "Stability and performance of algal-bacterial granular sludge in shaking photo-sequencing batch reactors with special focus on phosphorus accumulation",
    "authors": "Z Zhao, S Liu, X Yang, Z Lei, K Shimizu, Z Zhang, DJ Lee, Y Adachi",
    "venue": "Bioresource technology 280, 497-501, 2019",
-   "citations": 95,
+   "citations": 96,
    "year": 2019,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:hkOj_22Ku90C"
   },
@@ -1659,7 +1659,7 @@
    "title": "Characteristics of ultra-fine bubble water and its trials on enhanced methane production from waste activated sludge",
    "authors": "D Wang, X Yang, C Tian, Z Lei, N Kobayashi, M Kobayashi, Y Adachi, ...",
    "venue": "Bioresource technology 273, 63-69, 2019",
-   "citations": 104,
+   "citations": 105,
    "year": 2019,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:WqliGbK-hY8C"
   },
@@ -1723,7 +1723,7 @@
    "title": "Response of algal-bacterial granular system to low carbon wastewater: Focus on granular stability, nutrients removal and accumulation",
    "authors": "Z Zhao, X Yang, W Cai, Z Lei, K Shimizu, Z Zhang, M Utsumi, DJ Lee",
    "venue": "Bioresource technology 268, 221-229, 2018",
-   "citations": 123,
+   "citations": 124,
    "year": 2018,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:eMMeJKvmdy0C"
   },
@@ -1747,7 +1747,7 @@
    "title": "From powder to cloth: Facile fabrication of dense MOF-76 (Tb) coating onto natural silk fiber for feasible detection of copper ions",
    "authors": "J Li, X Yuan, Y Wu, X Ma, F Li, B Zhang, Y Wang, Z Lei, Z Zhang",
    "venue": "Chemical engineering journal 350, 637-644, 2018",
-   "citations": 65,
+   "citations": 66,
    "year": 2018,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:Mojj43d5GZwC"
   },
@@ -1811,7 +1811,7 @@
    "title": "Influence of ferrous iron dosing strategy on aerobic granulation of activated sludge and bioavailability of phosphorus accumulated in granules",
    "authors": "W Cai, M Jin, Z Zhao, Z Lei, Z Zhang, Y Adachi, DJ Lee",
    "venue": "Bioresource Technology Reports 2, 7-14, 2018",
-   "citations": 84,
+   "citations": 85,
    "year": 2018,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:t6usbXjVLHcC"
   },
@@ -1851,7 +1851,7 @@
    "title": "Desorption trials and granular stability of chromium loaded aerobic granular sludge from synthetic domestic wastewater treatment",
    "authors": "K Chen, Z Zhao, X Yang, Z Lei, Z Zhang, S Zhang",
    "venue": "Bioresource Technology Reports 1, 9-15, 2018",
-   "citations": 21,
+   "citations": 22,
    "year": 2018,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:wbdj-CoPYUoC"
   },
@@ -1931,7 +1931,7 @@
    "title": "Demethanation trend of hydrochar induced by organic solvent washing and its influence on hydrochar activation",
    "authors": "X Zhu, Y Liu, F Qian, Z Lei, Z Zhang, S Zhang, J Chen, ZJ Ren",
    "venue": "Environmental science & technology 51 (18), 10756-10764, 2017",
-   "citations": 73,
+   "citations": 74,
    "year": 2017,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:roLk4NBRz8UC"
   },
@@ -1979,7 +1979,7 @@
    "title": "Insights into mechanisms of hexavalent chromium removal from aqueous solution by using rice husk pretreated using hydrothermal carbonization technology",
    "authors": "D Ding, X Ma, W Shi, Z Lei, Z Zhang",
    "venue": "RSC advances 6 (78), 74675-74682, 2016",
-   "citations": 45,
+   "citations": 46,
    "year": 2016,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:8k81kl-MbHgC"
   },
@@ -2331,7 +2331,7 @@
    "title": "Co-composting of livestock manure with rice straw: characterization and establishment of maturity evaluation system",
    "authors": "X Qian, G Shen, Z Wang, C Guo, Y Liu, Z Lei, Z Zhang",
    "venue": "Waste management 34 (2), 530-535, 2014",
-   "citations": 300,
+   "citations": 299,
    "year": 2014,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:qjMakFHDy7sC"
   },
@@ -3153,7 +3153,7 @@
   }
  ],
  "source": "serpapi",
- "updated": "2026-12-18T00:41:25Z",
+ "updated": "2026-12-19T23:54:40Z",
  "profileUrl": "https://scholar.google.com/citations?user=VLVoKUsAAAAJ",
  "history": [
   {
@@ -3174,6 +3174,11 @@
   {
    "date": "2026-12-18",
    "citations": 16127,
+   "hindex": 71
+  },
+  {
+   "date": "2026-12-19",
+   "citations": 16139,
    "hindex": 71
   }
  ]
