@@ -32,12 +32,12 @@ const ROOMS = {
 
 const STATIONS = {
   mother: {
-    room: 'A104', star: true, at: [-7.55, 2.55, -4.65], photos: ['mother', 'mother2'],
+    room: 'A104', star: true, at: [-7.55, 2.55, -4.65], photos: ['mother-3d.webp'],
     en: { tag: 'A104 · ★ CORE', t: 'The Mother Reactors', d: 'Two large column reactors that keep the lab’s algal-bacterial granular sludge running long-term. Granules grown here seed the smaller experimental reactors across the lab.', l: ['Long-term cultivation of algal-bacterial granular sludge', 'Seed granules for downstream experiments', 'Air pumps, peristaltic pumps and timers drive the cycle', 'Light-shield covers control illumination'] },
     zh: { tag: 'A104 · ★ 核心', t: '母反应器', d: '两台大型柱式反应器，长期稳定运行着实验室的藻菌共生颗粒污泥。这里培养出的颗粒，是实验室各个小型实验反应器的种泥来源。', l: ['藻菌共生颗粒污泥长期培养', '为后续实验提供种泥', '气泵、蠕动泵与定时器驱动运行周期', '遮光罩控制光照条件'] },
   },
   photobench: {
-    room: 'A104', at: [-5.1, 2.35, -1.2], photos: ['photobench'],
+    room: 'A104', at: [-5.1, 2.35, -1.2], photos: ['photobench-3d.webp'],
     en: { tag: 'A104 · BIOREACTORS', t: 'Column Photobioreactor Bench', d: 'A long island bench of glass column reactors under LED lighting. AGS and ABGS are run in parallel here to compare light, loading and operating strategies.', l: ['Parallel glass column SBRs', 'LED illumination for algal growth', 'Peristaltic pumps & aeration', 'Reagent shelving overhead'] },
     zh: { tag: 'A104 · 反应器', t: '柱式光生物反应器实验台', d: '一条长岛台，排列着带 LED 光源的玻璃柱式反应器。AGS 与 ABGS 在这里平行运行，比较光照、负荷与运行策略。', l: ['多组平行玻璃柱式 SBR', 'LED 光照促进藻类生长', '蠕动泵与曝气系统', '上方试剂架'] },
   },
@@ -1091,7 +1091,7 @@ async function init() {
     const slot = document.getElementById('lpPhoto');
     slot.innerHTML = '';
     (it.photos || []).forEach(p => {
-      const img = new Image(); img.loading = 'lazy'; img.alt = R.t; img.src = `img/lab/${p}.jpg`;
+      const img = new Image(); img.loading = 'lazy'; img.alt = R.t; img.src = `img/lab/${p.includes('.') ? p : p + '.jpg'}`;
       img.onerror = () => img.remove(); slot.appendChild(img);
     });
     panel.scrollTop = 0;
@@ -1140,6 +1140,22 @@ async function init() {
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .35, .5, 2.2);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
+  // dev only (?stillrender): still renders of the model. Set body[data-shot]='{"t":[x,y,z],"d":[x,y,z],"z":3,"w":1600,"h":1100,"name":"x.png"}', then dispatch 'labshot' on document
+  if (/[?&]stillrender/.test(location.search)) document.addEventListener('labshot', async () => {
+    const o = JSON.parse(document.body.dataset.shot), pr = renderer.getPixelRatio(), cv = renderer.domElement;
+    const keep = { p: cam.position.clone(), t: controls.target.clone(), z: cam.zoom, l: cam.left, r: cam.right, tp: cam.top, b: cam.bottom, w: cv.clientWidth, h: cv.clientHeight };
+    tween = null; renderer.setPixelRatio(o.pr || 2); renderer.setSize(o.w, o.h); composer.setPixelRatio && composer.setPixelRatio(o.pr || 2); composer.setSize(o.w, o.h);
+    const half = o.half || 7.6, a = o.w / o.h; cam.left = -half * a; cam.right = half * a; cam.top = half; cam.bottom = -half;
+    const T = new THREE.Vector3(...o.t); controls.target.copy(T); cam.position.copy(T.clone().add(new THREE.Vector3(...o.d))); cam.zoom = o.z; cam.lookAt(T); cam.updateProjectionMatrix();
+    for (let i = 0; i < 6; i++) composer.render();
+    const url = cv.toDataURL('image/png');
+    document.body.dataset.shotlen = url.length;
+    await fetch('/' + o.name, { method: 'POST', body: url });
+    renderer.setPixelRatio(pr); composer.setPixelRatio && composer.setPixelRatio(pr); renderer.setSize(keep.w, keep.h); composer.setSize(keep.w, keep.h);
+    Object.assign(cam, { left: keep.l, right: keep.r, top: keep.tp, bottom: keep.b, zoom: keep.z }); cam.position.copy(keep.p); controls.target.copy(keep.t); cam.updateProjectionMatrix();
+    document.body.dataset.shotdone = o.name;
+  });
+  if (/[?&]stillrender/.test(location.search)) document.body.dataset.shotready = JSON.stringify({ p: cam.position.toArray(), t: controls.target.toArray(), z: cam.zoom });
   /* ---------- performance: bake the static furniture into a few big meshes ----------
      ~1300 separate meshes meant ~4600 draw calls per frame (main + shadow + AO passes). Every opaque, non-moving mesh
      is merged with the others that share its material into one mesh. The originals stay in place but hidden, so

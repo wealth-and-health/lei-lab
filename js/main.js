@@ -65,7 +65,7 @@
     const d = new Date(S.updated);
     const ds = d.toLocaleDateString(LANG === 'zh' ? 'zh-CN' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
     $('#heroUpdated').textContent = (LANG === 'zh' ? '数据同步于 ' : 'Last synced from Google Scholar · ') + ds;
-    $('#footUpdated').textContent = (LANG === 'zh' ? '引用数据每日自动更新 · 最近一次：' : 'Citation data auto-updates daily · last: ') + ds;
+    $('#footUpdated').textContent = (LANG === 'zh' ? '引用数据每两天自动更新 · 最近一次：' : 'Citation data auto-updates every 2 days · last: ') + ds;
     $('#pubCount').textContent = LANG === 'zh'
       ? `共 ${S.publications.length} 篇，来自 Google Scholar，每日同步`
       : `${S.publications.length} items from Google Scholar, synced daily`;
