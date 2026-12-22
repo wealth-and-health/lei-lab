@@ -498,3 +498,40 @@ html[data-skin="mint"] ::selection{color:#fff}
   .step{background:none;min-height:70vh;padding:48px 0 30px}
   .gx-lens{left:-2%;bottom:2%;width:28%}
 }
+
+/* ============ Water Group roadmap ============ */
+.roadmap{margin-top:110px}
+.rm-head{max-width:760px;margin-bottom:46px}
+.rm-head .tag{font-size:.74rem;letter-spacing:.2em;color:var(--gold)}
+.rm-head h3{font:300 clamp(1.9rem,3.6vw,2.9rem)/1.1 var(--serif);margin:14px 0 14px}
+.rm-head p{color:var(--muted);font-size:.95rem}
+.rm-steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;counter-reset:rm}
+.rm-steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--acc),.6) 8%,rgba(var(--acc),.6) 92%,transparent)}
+.rm{position:relative;padding:44px 22px 0 0}
+.rm::before{content:"";position:absolute;top:10px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg2);border:1px solid var(--gold);box-shadow:0 0 0 4px var(--bg2)}
+.rm:nth-child(3)::before,.rm:last-child::before{background:var(--gold);box-shadow:0 0 0 4px var(--bg2),0 0 18px rgba(var(--acc),.7)}
+.rm-n{font-size:.72rem;color:var(--gold);letter-spacing:.15em}
+.rm h4{font:500 1.28rem/1.2 var(--serif);margin:10px 0 10px}
+.rm p{color:var(--muted);font-size:.86rem;line-height:1.6}
+@media (max-width:860px){
+  .rm-steps{grid-template-columns:1fr;padding-left:26px}
+  .rm-steps::before{left:5px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,rgba(var(--acc),.6),rgba(var(--acc),.15))}
+  .rm{padding:0 0 30px}
+  .rm::before{left:-26px;top:4px}
+}
+
+/* ============ People (group photos) ============ */
+.people{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.ph{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.ph-big{grid-row:span 2}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter 1s var(--ease);filter:saturate(.92)}
+.ph:hover img{transform:scale(1.035);filter:saturate(1)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(var(--bgc),.75));pointer-events:none}
+.ph figcaption{position:absolute;left:16px;bottom:13px;z-index:1;font-size:.68rem;letter-spacing:.22em;color:var(--gold-l)}
+.ph-big{aspect-ratio:auto}
+.ph:not(.ph-big){aspect-ratio:4/3}
+@media (max-width:860px){
+  .people{grid-template-columns:1fr;grid-template-rows:none}
+  .ph-big{grid-row:auto}
+  .ph img{transition:none}
+}

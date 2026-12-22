@@ -6,3 +6,6 @@ __pycache__/
 # private / third-party source material: kept on your computer, never published
 docs/portrait-refs/
 img/portrait/source.jpg
+print/
+img/team/src-*
+docs/refs/

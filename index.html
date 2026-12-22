@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;600&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=28">
+<link rel="stylesheet" href="css/style.css?v=29">
 <script src="data/scholar.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
@@ -34,6 +34,7 @@
     <a href="#lab" data-zh="实验室">Lab</a>
     <a href="#publications" data-zh="论文">Publications</a>
     <a href="#projects" data-zh="项目">Projects</a>
+    <a href="#people" data-zh="团队">People</a>
     <a href="#about" data-zh="简介">About</a>
   </nav>
   <button class="lang" id="langBtn" aria-label="Switch language">中文</button>
@@ -177,6 +178,21 @@
       </div>
     </div>
 
+    <div class="roadmap">
+      <div class="rm-head reveal">
+        <span class="mono tag">WATER GROUP · ROADMAP</span>
+        <h3 data-zh="从絮体到碳中和社区">From floc to a carbon-neutral community</h3>
+        <p data-zh="Water Group 的研究主线：一步步把污水处理从耗能的絮状活性污泥，升级为借助阳光运行的功能颗粒，最终服务农业与社区的资源循环。">The Water Group's research line: step by step, turning wastewater treatment from energy-hungry floc into sunlight-driven functional granules that feed agriculture and close a community's resource loop.</p>
+      </div>
+      <ol class="rm-steps">
+        <li class="rm reveal"><span class="rm-n mono">01</span><h4 data-zh="絮状活性污泥">Flocculent activated sludge</h4><p data-zh="标准活性污泥法：依赖机械曝气，能耗高、占地大。">The standard activated-sludge process: relies on mechanical aeration, energy- and space-hungry.</p></li>
+        <li class="rm reveal"><span class="rm-n mono">02</span><h4 data-zh="细菌好氧颗粒">Bacterial aerobic granules</h4><p data-zh="致密颗粒沉降快、耐冲击，同时脱氮除磷；但仍排放 CO₂ 与 N₂O。">Dense granules settle fast and remove N and P together, yet still emit CO₂ and N₂O.</p></li>
+        <li class="rm reveal"><span class="rm-n mono">03</span><h4 data-zh="藻菌共生颗粒">Microalgal-bacterial granules</h4><p data-zh="微藻在颗粒外层固定 CO₂、释放氧气，把细菌的排放就地“吃掉”。">Microalgae on the granule surface fix CO₂ and release O₂, capturing the bacteria's emissions in place.</p></li>
+        <li class="rm reveal"><span class="rm-n mono">04</span><h4 data-zh="微藻颗粒与功能颗粒">Microalgae &amp; functional granules</h4><p data-zh="易采收的藻类颗粒变成肥料、饲料与生物资源，用于可持续农业与养殖。">Easily harvested algal granules become fertiliser, feed and bio-resources for sustainable agriculture and aquaculture.</p></li>
+        <li class="rm reveal"><span class="rm-n mono">05</span><h4 data-zh="自给自足的碳氮中和社区">A self-sufficient, C/N-neutral community</h4><p data-zh="能源与资源自给、碳与氮中和——污水厂成为社区循环的一环。">Energy- and resource-self-sufficient, carbon- and nitrogen-neutral: the treatment plant becomes part of the community's loop.</p></li>
+      </ol>
+    </div>
+
     <div class="themes">
       <div class="theme reveal" data-topic="ags"><span class="ico">— I · AGS</span><h4 data-zh="好氧颗粒污泥">Aerobic granular sludge</h4><p data-zh="颗粒化机理、连续流反应器、高盐废水、颗粒稳定性与除磷">Granulation, continuous-flow reactors, saline wastewater, granule stability and phosphorus removal</p><span class="stat mono"></span></div>
       <div class="theme reveal" data-topic="abgs"><span class="ico">— II · ABGS</span><h4 data-zh="藻菌共生颗粒污泥">Algal-bacterial granular sludge</h4><p data-zh="光合供氧、颗粒内氧分布、低碳运行、抗生素与抗性基因削减">Photosynthetic oxygen supply, intragranular O₂ profiles, low-carbon operation, antibiotic &amp; ARG removal</p><span class="stat mono"></span></div>
@@ -258,11 +274,27 @@
   </div>
 </section>
 
+<!-- ============ PEOPLE ============ -->
+<section class="section" id="people">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num mono">06</span>
+      <h2 data-zh="我们的实验室">The people</h2>
+      <p data-zh="来自许多不同国家的学生，在筑波一起做研究、爬山、毕业。">Students from many different countries — researching, hiking and graduating together in Tsukuba.</p>
+    </div>
+    <div class="people">
+      <figure class="ph ph-big reveal"><img src="img/team/autumn.webp" srcset="img/team/autumn-m.webp 900w, img/team/autumn.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" alt="LEI Lab under the autumn maple" loading="lazy"><figcaption class="mono" data-zh="秋 · 红枫树下">AUTUMN · UNDER THE MAPLE</figcaption></figure>
+      <figure class="ph reveal"><img src="img/team/hike.webp" srcset="img/team/hike-m.webp 900w, img/team/hike.webp 1600w" sizes="(max-width:860px) 100vw, 33vw" alt="LEI Lab on a mountain hike" loading="lazy"><figcaption class="mono" data-zh="登山 · 森林小径">THE HIKE · FOREST TRAIL</figcaption></figure>
+      <figure class="ph reveal"><img src="img/team/graduation.webp" srcset="img/team/graduation-m.webp 900w, img/team/graduation.webp 1600w" sizes="(max-width:860px) 100vw, 33vw" alt="LEI Lab graduation day" loading="lazy"><figcaption class="mono" data-zh="毕业 · 学位记">GRADUATION DAY</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
   <div class="wrap about">
     <div class="sec-head reveal">
-      <span class="num mono">06</span>
+      <span class="num mono">07</span>
       <h2 data-zh="关于雷中方教授">About Prof. LEI</h2>
     </div>
     <div class="about-grid">
@@ -310,9 +342,9 @@
   <p class="small muted">© LEI Zhongfang Lab · University of Tsukuba</p>
 </footer>
 
-<script src="js/main.js?v=28"></script>
-<script src="js/granule.js?v=28"></script>
-<script src="js/fx.js?v=28"></script>
-<script type="module" src="js/lab3d.js?v=28"></script>
+<script src="js/main.js?v=29"></script>
+<script src="js/granule.js?v=29"></script>
+<script src="js/fx.js?v=29"></script>
+<script type="module" src="js/lab3d.js?v=29"></script>
 </body>
 </html>
