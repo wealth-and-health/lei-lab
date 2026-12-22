@@ -37,7 +37,7 @@ const STATIONS = {
     zh: { tag: 'A104 · ★ 核心', t: '母反应器', d: '两台大型柱式反应器，长期稳定运行着实验室的藻菌共生颗粒污泥。这里培养出的颗粒，是实验室各个小型实验反应器的种泥来源。', l: ['藻菌共生颗粒污泥长期培养', '为后续实验提供种泥', '气泵、蠕动泵与定时器驱动运行周期', '遮光罩控制光照条件'] },
   },
   photobench: {
-    room: 'A104', at: [-5.1, 2.35, -1.2], photos: ['photobench-3d.webp'],
+    view: [-12, 20, 30], room: 'A104', at: [-5.1, 2.35, -1.2], photos: ['photobench-3d.webp?v=2'],
     en: { tag: 'A104 · BIOREACTORS', t: 'Column Photobioreactor Bench', d: 'A long island bench of glass column reactors under LED lighting. AGS and ABGS are run in parallel here to compare light, loading and operating strategies.', l: ['Parallel glass column SBRs', 'LED illumination for algal growth', 'Peristaltic pumps & aeration', 'Reagent shelving overhead'] },
     zh: { tag: 'A104 · 反应器', t: '柱式光生物反应器实验台', d: '一条长岛台，排列着带 LED 光源的玻璃柱式反应器。AGS 与 ABGS 在这里平行运行，比较光照、负荷与运行策略。', l: ['多组平行玻璃柱式 SBR', 'LED 光照促进藻类生长', '蠕动泵与曝气系统', '上方试剂架'] },
   },
@@ -1144,7 +1144,10 @@ async function init() {
   if (/[?&]stillrender/.test(location.search)) document.addEventListener('labshot', async () => {
     const o = JSON.parse(document.body.dataset.shot), pr = renderer.getPixelRatio(), cv = renderer.domElement;
     const keep = { p: cam.position.clone(), t: controls.target.clone(), z: cam.zoom, l: cam.left, r: cam.right, tp: cam.top, b: cam.bottom, w: cv.clientWidth, h: cv.clientHeight };
-    tween = null; renderer.setPixelRatio(o.pr || 2); renderer.setSize(o.w, o.h); composer.setPixelRatio && composer.setPixelRatio(o.pr || 2); composer.setSize(o.w, o.h);
+    tween = null;
+    { const T0 = new THREE.Vector3(...o.t); controls.target.copy(T0); cam.position.copy(T0.clone().add(new THREE.Vector3(...o.d))); cam.zoom = o.z; cam.updateProjectionMatrix(); }
+    await new Promise(r => setTimeout(r, o.wait || 1800));          // let the walls facing the camera fade out
+    renderer.setPixelRatio(o.pr || 2); renderer.setSize(o.w, o.h); composer.setPixelRatio && composer.setPixelRatio(o.pr || 2); composer.setSize(o.w, o.h);
     const half = o.half || 7.6, a = o.w / o.h; cam.left = -half * a; cam.right = half * a; cam.top = half; cam.bottom = -half;
     const T = new THREE.Vector3(...o.t); controls.target.copy(T); cam.position.copy(T.clone().add(new THREE.Vector3(...o.d))); cam.zoom = o.z; cam.lookAt(T); cam.updateProjectionMatrix();
     for (let i = 0; i < 6; i++) composer.render();
