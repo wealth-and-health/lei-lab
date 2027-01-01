@@ -6,8 +6,8 @@
   "nutrients removal and recovery",
   "heavy metals"
  ],
- "citations": 16180,
- "citations5y": 11762,
+ "citations": 16184,
+ "citations5y": 0,
  "hindex": 71,
  "hindex5y": 62,
  "i10": 257,
@@ -35,11 +35,11 @@
   },
   {
    "year": 2016,
-   "citations": 468
+   "citations": 467
   },
   {
    "year": 2017,
-   "citations": 462
+   "citations": 460
   },
   {
    "year": 2018,
@@ -67,15 +67,15 @@
   },
   {
    "year": 2024,
-   "citations": 2067
+   "citations": 2068
   },
   {
    "year": 2025,
-   "citations": 2204
+   "citations": 2205
   },
   {
    "year": 2026,
-   "citations": 2202
+   "citations": 2186
   }
  ],
  "publications": [
@@ -851,7 +851,7 @@
    "title": "Microalgal-bacterial granular sludge for municipal wastewater treatment: From concept to practice",
    "authors": "X Zhang, Z Lei, Y Liu",
    "venue": "Bioresource technology 354, 127201, 2022",
-   "citations": 71,
+   "citations": 72,
    "year": 2022,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:6ZxmRoH8BuwC"
   },
@@ -915,7 +915,7 @@
    "title": "Conversion of biomass waste to solid fuel via hydrothermal co-carbonization of distillers grains and sewage sludge",
    "authors": "J Zhao, C Liu, T Hou, Z Lei, T Yuan, K Shimizu, Z Zhang",
    "venue": "Bioresource technology 345, 126545, 2022",
-   "citations": 68,
+   "citations": 69,
    "year": 2022,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:_FM0Bhl9EiAC"
   },
@@ -1155,7 +1155,7 @@
    "title": "Human health risk of vanadium in farmland soils near various vanadium ore mining areas and bioremediation assessment",
    "authors": "L Hao, B Zhang, C Feng, Z Zhang, Z Lei, K Shimizu",
    "venue": "Chemosphere 263, 128246, 2021",
-   "citations": 51,
+   "citations": 50,
    "year": 2021,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:VaXvl8Fpj5cC"
   },
@@ -1203,7 +1203,7 @@
    "title": "Well-to-wheel analysis of energy consumption, greenhouse gas and air pollutants emissions of hydrogen fuel cell vehicle in China",
    "authors": "Q Wang, M Xue, BL Lin, Z Lei, Z Zhang",
    "venue": "Journal of Cleaner Production 275, 123061, 2020",
-   "citations": 192,
+   "citations": 193,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:gsN89kCJA0AC"
   },
@@ -1291,7 +1291,7 @@
    "title": "Occurrence and distribution of antibiotic resistance genes in the coastal sediments of effluent-receiving areas of WWTPs, China",
    "authors": "J Chen, Z Zhang, Z Lei, K Shimizu, P Yao, Z Su, D Wen",
    "venue": "Bioresource Technology Reports 11, 100511, 2020",
-   "citations": 23,
+   "citations": 24,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:TIZ-Mc8IlK0C"
   },
@@ -1883,7 +1883,7 @@
    "title": "Citric acid-crosslinked β-cyclodextrin for simultaneous removal of bisphenol A, methylene blue and copper: The roles of cavity and surface functional groups",
    "authors": "W Huang, Y Hu, Y Li, Y Zhou, D Niu, Z Lei, Z Zhang",
    "venue": "Journal of the Taiwan Institute of Chemical Engineers 82, 189-197, 2018",
-   "citations": 269,
+   "citations": 270,
    "year": 2018,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:zA6iFVUQeVQC"
   },
@@ -2051,7 +2051,7 @@
    "title": "Remediation of radiocesium-contaminated liquid waste, soil, and ash: a mini review since the Fukushima Daiichi Nuclear Power Plant accident",
    "authors": "D Ding, Z Zhang, Z Lei, Y Yang, T Cai",
    "venue": "Environmental Science and Pollution Research 23 (3), 2249-2263, 2016",
-   "citations": 65,
+   "citations": 64,
    "year": 2016,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:bEWYMUwI8FkC"
   },
@@ -2331,7 +2331,7 @@
    "title": "Co-composting of livestock manure with rice straw: characterization and establishment of maturity evaluation system",
    "authors": "X Qian, G Shen, Z Wang, C Guo, Y Liu, Z Lei, Z Zhang",
    "venue": "Waste management 34 (2), 530-535, 2014",
-   "citations": 301,
+   "citations": 300,
    "year": 2014,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:qjMakFHDy7sC"
   },
@@ -2475,7 +2475,7 @@
    "title": "Adsorption of cesium from aqueous solution using agricultural residue–walnut shell: equilibrium, kinetic and thermodynamic modeling studies",
    "authors": "D Ding, Y Zhao, S Yang, W Shi, Z Zhang, Z Lei, Y Yang",
    "venue": "Water research 47 (7), 2563-2571, 2013",
-   "citations": 359,
+   "citations": 358,
    "year": 2013,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:TQgYirikUcIC"
   },
@@ -2499,7 +2499,7 @@
    "title": "Effective adsorption of Cr (VI) from aqueous solution using natural Akadama clay",
    "authors": "Y Zhao, S Yang, D Ding, J Chen, Y Yang, Z Lei, C Feng, Z Zhang",
    "venue": "Journal of colloid and interface science 395, 198-204, 2013",
-   "citations": 153,
+   "citations": 154,
    "year": 2013,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:Y0pCki6q_DkC"
   },
@@ -2675,7 +2675,7 @@
    "title": "Methane production from rice straw with acclimated anaerobic sludge: effect of phosphate supplementation",
    "authors": "Z Lei, J Chen, Z Zhang, N Sugiura",
    "venue": "Bioresource technology 101 (12), 4343-4348, 2010",
-   "citations": 258,
+   "citations": 259,
    "year": 2010,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:JV2RwH3_ST0C"
   },
@@ -2811,7 +2811,7 @@
    "title": "Optimum cultivation and denitrification efficiency of Thiobacillus denitrificans in batch experiments",
    "authors": "Z Zhang, Z Lei, X He, Z ZHANG, Y YANG, N SUGIURA",
    "venue": "Jpn Biol Soc Water Waste 44 (2), 87-94, 2008",
-   "citations": 2,
+   "citations": 3,
    "year": 2008,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:z_wVstp3MssC"
   },
@@ -3329,7 +3329,7 @@
   }
  ],
  "source": "serpapi",
- "updated": "2026-12-30T01:54:23Z",
+ "updated": "2027-01-01T01:56:04Z",
  "profileUrl": "https://scholar.google.com/citations?user=VLVoKUsAAAAJ",
  "history": [
   {
@@ -3380,6 +3380,11 @@
   {
    "date": "2026-12-30",
    "citations": 16180,
+   "hindex": 71
+  },
+  {
+   "date": "2027-01-01",
+   "citations": 16184,
    "hindex": 71
   }
  ]
