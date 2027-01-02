@@ -6,12 +6,12 @@
   "nutrients removal and recovery",
   "heavy metals"
  ],
- "citations": 16184,
+ "citations": 16194,
  "citations5y": 0,
  "hindex": 71,
- "hindex5y": 62,
+ "hindex5y": 57,
  "i10": 257,
- "i105y": 239,
+ "i105y": 231,
  "perYear": [
   {
    "year": 2011,
@@ -35,7 +35,7 @@
   },
   {
    "year": 2016,
-   "citations": 467
+   "citations": 468
   },
   {
    "year": 2017,
@@ -43,27 +43,27 @@
   },
   {
    "year": 2018,
-   "citations": 623
+   "citations": 625
   },
   {
    "year": 2019,
-   "citations": 851
+   "citations": 852
   },
   {
    "year": 2020,
-   "citations": 1078
+   "citations": 1076
   },
   {
    "year": 2021,
-   "citations": 1420
+   "citations": 1423
   },
   {
    "year": 2022,
-   "citations": 1848
+   "citations": 1844
   },
   {
    "year": 2023,
-   "citations": 1960
+   "citations": 1962
   },
   {
    "year": 2024,
@@ -75,7 +75,7 @@
   },
   {
    "year": 2026,
-   "citations": 2186
+   "citations": 2190
   }
  ],
  "publications": [
@@ -307,7 +307,7 @@
    "title": "Activated carbon and anthraquinone-2, 6-disulfonate as electron shuttles for enhancing carbon and nitrogen removal from simultaneous methanogenesis, Feammox and denitrification …",
    "authors": "Q Xia, J Cheng, F Yang, X Yi, W Huang, Z Lei, D Wang, W Huang",
    "venue": "Bioresource Technology 418, 131975, 2025",
-   "citations": 24,
+   "citations": 25,
    "year": 2025,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:43bX7VzcjpAC"
   },
@@ -499,7 +499,7 @@
    "title": "Response of viable bacteria to antibiotics in aerobic granular sludge: Resistance mechanisms and behaviors, bacterial communities, and driving factors",
    "authors": "W Liu, P Xiang, Y Ji, Z Chen, Z Lei, W Huang, W Huang, D Liu",
    "venue": "Water Research 245, 120656, 2023",
-   "citations": 28,
+   "citations": 29,
    "year": 2023,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:F1b5ZUV5XREC"
   },
@@ -587,7 +587,7 @@
    "title": "Challenges and opportunities for bioenergy in Europe: National deployment, policy support, and possible future roles",
    "authors": "F Wu, S Pfenninger",
    "venue": "Bioresource Technology Reports 22, 101430, 2023",
-   "citations": 74,
+   "citations": 75,
    "year": 2023,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:SpbeaW3--B0C"
   },
@@ -739,7 +739,7 @@
    "title": "A review on recovery of extracellular biopolymers from flocculent and granular activated sludges: Cognition, key influencing factors, applications, and challenges",
    "authors": "X Chen, YJ Lee, T Yuan, Z Lei, Y Adachi, Z Zhang, Y Lin, ...",
    "venue": "Bioresource technology 363, 127854, 2022",
-   "citations": 64,
+   "citations": 65,
    "year": 2022,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:4vMrXwiscB8C"
   },
@@ -787,7 +787,7 @@
    "title": "Pathways to a net-zero-carbon water sector through energy-extracting wastewater technologies",
    "authors": "A Rani, SW Snyder, H Kim, Z Lei, SY Pan",
    "venue": "NPJ Clean Water 5 (1), 49, 2022",
-   "citations": 153,
+   "citations": 154,
    "year": 2022,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:cWzG1nlazyYC"
   },
@@ -867,7 +867,7 @@
    "title": "Insight into aerobic phosphorus removal from wastewater in algal-bacterial aerobic granular sludge system",
    "authors": "Z Li, J Wang, X Chen, Z Lei, T Yuan, K Shimizu, Z Zhang, DJ Lee",
    "venue": "Bioresource technology 352, 127104, 2022",
-   "citations": 65,
+   "citations": 66,
    "year": 2022,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:sNmaIFBj_lkC"
   },
@@ -915,7 +915,7 @@
    "title": "Conversion of biomass waste to solid fuel via hydrothermal co-carbonization of distillers grains and sewage sludge",
    "authors": "J Zhao, C Liu, T Hou, Z Lei, T Yuan, K Shimizu, Z Zhang",
    "venue": "Bioresource technology 345, 126545, 2022",
-   "citations": 69,
+   "citations": 68,
    "year": 2022,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:_FM0Bhl9EiAC"
   },
@@ -939,7 +939,7 @@
    "title": "Simultaneous recovery of phosphorus and alginate-like exopolysaccharides from two types of aerobic granular sludge",
    "authors": "X Chen, J Wang, Q Wang, T Yuan, Z Lei, Z Zhang, K Shimizu, DJ Lee",
    "venue": "Bioresource technology 346, 126411, 2022",
-   "citations": 59,
+   "citations": 61,
    "year": 2022,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:kh2fBNsKQNwC"
   },
@@ -1315,7 +1315,7 @@
    "title": "Improved lignocellulose degradation prior to semi-dry anaerobic digestion of dairy manure via potassium permanganate treatment",
    "authors": "Y Wang, T Yuan, Z Zhang, Z Lei, K Shimizu",
    "venue": "Bioresource Technology Reports 11, 100462, 2020",
-   "citations": 24,
+   "citations": 23,
    "year": 2020,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:ML0RJ9NH7IQC"
   },
@@ -1739,7 +1739,7 @@
    "title": "Predicting equilibrium time by adsorption kinetic equations and modifying Langmuir isotherm by fractal-like approach",
    "authors": "Q Hu, Y Liu, C Feng, Z Zhang, Z Lei, K Shimizu",
    "venue": "Journal of Molecular Liquids 268, 728-733, 2018",
-   "citations": 71,
+   "citations": 72,
    "year": 2018,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:PELIpwtuRlgC"
   },
@@ -2051,7 +2051,7 @@
    "title": "Remediation of radiocesium-contaminated liquid waste, soil, and ash: a mini review since the Fukushima Daiichi Nuclear Power Plant accident",
    "authors": "D Ding, Z Zhang, Z Lei, Y Yang, T Cai",
    "venue": "Environmental Science and Pollution Research 23 (3), 2249-2263, 2016",
-   "citations": 64,
+   "citations": 65,
    "year": 2016,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:bEWYMUwI8FkC"
   },
@@ -2323,7 +2323,7 @@
    "title": "Improvement of methane production from waste activated sludge by on-site photocatalytic pretreatment in a photocatalytic anaerobic fermenter",
    "authors": "C Liu, W Shi, H Li, Z Lei, L He, Z Zhang",
    "venue": "Bioresource technology 155, 198-203, 2014",
-   "citations": 47,
+   "citations": 48,
    "year": 2014,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:_xSYboBqXhAC"
   },
@@ -2331,7 +2331,7 @@
    "title": "Co-composting of livestock manure with rice straw: characterization and establishment of maturity evaluation system",
    "authors": "X Qian, G Shen, Z Wang, C Guo, Y Liu, Z Lei, Z Zhang",
    "venue": "Waste management 34 (2), 530-535, 2014",
-   "citations": 300,
+   "citations": 301,
    "year": 2014,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:qjMakFHDy7sC"
   },
@@ -2475,7 +2475,7 @@
    "title": "Adsorption of cesium from aqueous solution using agricultural residue–walnut shell: equilibrium, kinetic and thermodynamic modeling studies",
    "authors": "D Ding, Y Zhao, S Yang, W Shi, Z Zhang, Z Lei, Y Yang",
    "venue": "Water research 47 (7), 2563-2571, 2013",
-   "citations": 358,
+   "citations": 359,
    "year": 2013,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:TQgYirikUcIC"
   },
@@ -2499,7 +2499,7 @@
    "title": "Effective adsorption of Cr (VI) from aqueous solution using natural Akadama clay",
    "authors": "Y Zhao, S Yang, D Ding, J Chen, Y Yang, Z Lei, C Feng, Z Zhang",
    "venue": "Journal of colloid and interface science 395, 198-204, 2013",
-   "citations": 154,
+   "citations": 153,
    "year": 2013,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:Y0pCki6q_DkC"
   },
@@ -2523,7 +2523,7 @@
    "title": "Adsorption mechanisms of high-levels of ammonium onto natural and NaCl-modified zeolites",
    "authors": "L Lin, Z Lei, L Wang, X Liu, Y Zhang, C Wan, DJ Lee, JH Tay",
    "venue": "Separation and purification technology 103, 15-20, 2013",
-   "citations": 400,
+   "citations": 401,
    "year": 2013,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:k_IJM867U9cC"
   },
@@ -2675,7 +2675,7 @@
    "title": "Methane production from rice straw with acclimated anaerobic sludge: effect of phosphate supplementation",
    "authors": "Z Lei, J Chen, Z Zhang, N Sugiura",
    "venue": "Bioresource technology 101 (12), 4343-4348, 2010",
-   "citations": 259,
+   "citations": 258,
    "year": 2010,
    "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=VLVoKUsAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=VLVoKUsAAAAJ:JV2RwH3_ST0C"
   },
@@ -3329,7 +3329,7 @@
   }
  ],
  "source": "serpapi",
- "updated": "2027-01-01T01:56:04Z",
+ "updated": "2027-01-02T02:00:28Z",
  "profileUrl": "https://scholar.google.com/citations?user=VLVoKUsAAAAJ",
  "history": [
   {
@@ -3385,6 +3385,11 @@
   {
    "date": "2027-01-01",
    "citations": 16184,
+   "hindex": 71
+  },
+  {
+   "date": "2027-01-02",
+   "citations": 16194,
    "hindex": 71
   }
  ]
